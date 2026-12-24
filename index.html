@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Neverland Stay · Guest Gift</title>
+  <style>
+    :root {
+      --bg: #F6F4EE;
+      --surface: #FFFFFF;
+      --surface-soft: #EFECE4;
+      --ink: #1F201D;
+      --ink-muted: #5C5D57;
+      --line: #E2DDD2;
+      --accent: #3F543E;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #EBF0EA;
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151613;
+        --surface: #1E201C;
+        --surface-soft: #262923;
+        --ink: #F2F0E8;
+        --ink-muted: #B4B2A8;
+        --line: #32352E;
+        --accent: #8FAF8C;
+        --accent-ink: #151613;
+        --accent-soft: #232B22;
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "PingFang SC", "Hiragino Sans", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 18px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: "Bodoni Moda", Hahmlet, Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .lang-tabs {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      min-width: 0;
+      overflow-x: auto;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.1s ease;
+    }
+
+    .lang-btn:active { transform: scale(0.96); }
+    .lang-btn[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 22px 22px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: Hahmlet, "Bodoni Moda", Georgia, serif;
+      font-size: clamp(22px, 5.2vw, 28px);
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .room-row {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .room-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .room-select {
+      appearance: none;
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 36px 10px 14px;
+      min-height: 44px;
+      cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, var(--ink-muted) 50%),
+                        linear-gradient(135deg, var(--ink-muted) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+
+    /* Section steps */
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .step-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .snippet {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 14px;
+    }
+
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      margin: -4px 0 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .link-url {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11.5px;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 4px 8px;
+      word-break: break-all;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      min-height: 46px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      flex: 1 1 130px;
+      transition: transform 0.1s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-primary.copied {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Submit card */
+    .submit-card {
+      margin-bottom: 14px;
+    }
+
+    .email-pill {
+      display: inline-block;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 13px;
+      color: var(--ink);
+      margin: 4px 0 14px;
+      word-break: break-all;
+    }
+
+    /* Terms */
+    .terms-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .terms-list li {
+      margin-bottom: 6px;
+    }
+
+    .terms-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .foot {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 20px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">Neverland Stay</div>
+      <nav class="lang-tabs" role="tablist" aria-label="Language">
+        <button class="lang-btn" role="tab" data-lang="en" aria-selected="true">EN</button>
+        <button class="lang-btn" role="tab" data-lang="zh-TW" aria-selected="false">繁體</button>
+        <button class="lang-btn" role="tab" data-lang="zh-CN" aria-selected="false">简体</button>
+        <button class="lang-btn" role="tab" data-lang="ja" aria-selected="false">日本語</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1 id="heroTitle"></h1>
+      <p id="heroSub"></p>
+      <div class="room-row">
+        <span class="room-label" id="roomLabel"></span>
+        <select id="roomSelect" class="room-select" aria-label="Stay"></select>
+      </div>
+    </section>
+
+    <section class="grid-two">
+      <article class="card">
+        <div class="step-kicker" id="igKicker"></div>
+        <h2>Instagram / Threads</h2>
+        <p class="card-desc" id="igDesc"></p>
+        <div class="snippet" id="igSnippet"></div>
+        <div class="link-row">
+          <span id="threadsLinkLabel"></span>
+          <code class="link-url" id="threadsLinkUrl"></code>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="igCopyBtn" type="button"></button>
+          <button class="btn btn-secondary" id="threadsCopyBtn" type="button"></button>
+          <a class="btn btn-secondary" id="igOpenLink" href="https://www.instagram.com/neverlandstay.kr/" target="_blank" rel="noopener"></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="step-kicker" id="xhsKicker"></div>
+        <h2 id="xhsTitle"></h2>
+        <p class="card-desc" id="xhsDesc"></p>
+        <div class="snippet" id="xhsSnippet"></div>
+        <div class="actions">
+          <button class="btn btn-primary" id="xhsCopyBtn" type="button"></button>
+          <a class="btn btn-secondary" id="xhsOpenLink" href="https://www.xiaohongshu.com/" target="_blank" rel="noopener"></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="card submit-card">
+      <div class="step-kicker" id="submitKicker"></div>
+      <h2 id="submitTitle"></h2>
+      <p class="card-desc" id="submitDesc"></p>
+      <div class="email-pill">cyflex6096@gmail.com</div>
+      <div class="actions">
+        <a class="btn btn-primary" id="mailtoBtn" href="mailto:cyflex6096@gmail.com"></a>
+        <button class="btn btn-secondary" id="copyEmailBtn" type="button"></button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="termsTitle"></h2>
+      <ul class="terms-list" id="termsList"></ul>
+      <div class="note" id="checkoutNote"></div>
+    </section>
+
+    <footer class="foot" id="footText"></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const EMAIL = "cyflex6096@gmail.com";
+    const THREADS_LINK = "https://claude.ai/artifact/RyKk6WaSJ2UUcrs81EY2xN";
+
+    const ROOMS = [
+      { id: "park", label: "Neverland Park", tag: "#NeverlandPark", zhTag: "#上岩洞住宿 #DMC地铁站" },
+      { id: "terrace", label: "Neverland Terrace", tag: "#NeverlandTerrace", zhTag: "#麻浦住宿 #孔德站" },
+      { id: "prime", label: "Neverland Prime (601)", tag: "#NeverlandPrime", zhTag: "#上岩洞住宿 #DMC地铁站" },
+      { id: "central", label: "Neverland Central (402)", tag: "#NeverlandCentral", zhTag: "#上岩洞住宿 #DMC地铁站" },
+      { id: "lounge", label: "Neverland Lounge (401)", tag: "#NeverlandLounge", zhTag: "#上岩洞住宿 #DMC地铁站" },
+      { id: "dmc", label: "Neverland DMC (501)", tag: "#NeverlandDMC", zhTag: "#上岩洞住宿 #DMC地铁站" },
+      { id: "signature", label: "Neverland Signature", tag: "#NeverlandSignature", zhTag: "#上岩洞住宿 #DMC地铁站" },
+      { id: "jongno", label: "Neverland Jongno", tag: "#NeverlandJongno", zhTag: "#钟路住宿 #景福宫附近" }
+    ];
+
+    const COPY = {
+      en: {
+        title: "A little thank-you for sharing your stay.",
+        sub: "Share your Seoul memories at Neverland Stay and receive an Olive Young ₩10,000 voucher.",
+        roomLabel: "Your stay",
+        igKicker: "Step 1 · Global guests",
+        igDesc: "Copy the starter text below, then post on Instagram or Threads with your photos.",
+        igCaption: (room, tag) =>
+          `Stayed at ${room} by @neverlandstay.kr during our Seoul trip.\nSpacious, clean, and comfortable for our group!\n#NeverlandStay #SeoulStay #SeoulTrip ${tag}`,
+        igCopy: "Copy caption",
+        igOpen: "Open Instagram",
+        threadsLabel: "Threads · 8-stay link",
+        threadsCopy: "Copy Threads link",
+        xhsKicker: "Step 1 · 小红书 (Xiaohongshu)",
+        xhsTitle: "小红书 Xiaohongshu",
+        xhsDesc: "Copy the note starter with our Trip.com search name (no external links inside the post).",
+        xhsCaption: (room, zhTag) =>
+          `这次首尔行住在 ${room}，空间宽敞干净，很适合朋友或家人一起入住。\nTrip.com 搜: Seoul Neverland（携程搜索「Seoul Neverland」就能找到）\n${zhTag} #首尔民宿 #首尔住宿 #首尔旅行`,
+        xhsCopy: "Copy note",
+        xhsOpen: "Open 小红书",
+        submitKicker: "Step 2 · Receive your gift",
+        submitTitle: "Send us your post link by email",
+        submitDesc: "Tap the button below to open your email app with your stay pre-filled. Just paste your post link and send.",
+        mailtoLabel: "Send post link",
+        copyEmail: "Copy email",
+        mailSubject: (room) => `[Neverland ${room} SNS Gift]`,
+        mailBody: (room) =>
+          `Stay: ${room}\nGuest name:\nCheck-in date:\nPost link:\n`,
+        termsTitle: "Simple guidelines",
+        terms: [
+          "3+ photos or a 15s+ video of the stay, with 2–3 sentences about your experience.",
+          "Public account, kept live for at least 24 hours.",
+          "1 voucher per person (up to 3 guests per booking)."
+        ],
+        checkoutNote:
+          "Please send your link at least 1 day before checkout so we can deliver your ₩10,000 Olive Young barcode voucher for use in Korea. Departing soon? Ask us for a return-stay credit or 1-hour late checkout (when available).",
+        foot: "Neverland Stay · Seoul · Guest Appreciation Program",
+        copied: "Copied to clipboard"
+      },
+      "zh-TW": {
+        title: "分享您的首爾旅程，領取一份心意",
+        sub: "記錄在 Neverland Stay 的住宿時光，致贈韓國 Olive Young ₩10,000 電子禮券。",
+        roomLabel: "入住房型",
+        igKicker: "步驟 1 · 台灣・香港・海外旅人",
+        igDesc: "一鍵複製下方文案與標籤，貼到 Instagram 或 Threads 搭配照片發布即可。",
+        igCaption: (room, tag) =>
+          `這次首爾旅行入住 @neverlandstay.kr 的 ${room}，空間寬敞又乾淨，大家住得很舒服！\n#NeverlandStay #首爾住宿 #首爾包棟 #韓國旅行 ${tag}`,
+        igCopy: "複製文案與標籤",
+        igOpen: "前往 Instagram",
+        threadsLabel: "Threads · 8 間住宿總覽連結",
+        threadsCopy: "複製 Threads 連結",
+        xhsKicker: "步驟 1 · 小紅書",
+        xhsTitle: "小紅書 Xiaohongshu",
+        xhsDesc: "複製下方內文（內含 Trip.com 搜尋名稱，請勿放入外部連結）。",
+        xhsCaption: (room, zhTag) =>
+          `這次首爾行住在 ${room}，空間寬敞乾淨，很適合朋友或家人一起入住。\nTrip.com 搜: Seoul Neverland（攜程搜尋「Seoul Neverland」就能找到）\n${zhTag} #首爾民宿 #首爾住宿 #首爾旅行`,
+        xhsCopy: "複製內文",
+        xhsOpen: "開啟小紅書",
+        submitKicker: "步驟 2 · 領取禮券",
+        submitTitle: "透過 Email 寄送貼文連結",
+        submitDesc: "點下方按鈕會自動填入房型標題，只需貼上您的貼文連結並寄出。",
+        mailtoLabel: "寄送貼文連結",
+        copyEmail: "複製 Email",
+        mailSubject: (room) => `[Neverland ${room} SNS 活動]`,
+        mailBody: (room) =>
+          `房型：${room}\n訂房姓名：\n入住日期：\n貼文連結：\n`,
+        termsTitle: "參與小提醒",
+        terms: [
+          "3 張以上照片或 15 秒以上影片，並附上 2–3 句真實住宿心得。",
+          "帳號需設為公開，並保留貼文至少 24 小時。",
+          "每位入住朋友限領 1 張（每筆預訂最多 3 張）。"
+        ],
+        checkoutNote:
+          "請於退房前至少 1 天寄出連結，確認後 24 小時內將寄送 Olive Young ₩10,000 條碼券（限韓國門市使用）。若已接近離境，亦可改領下次入住折價或視房況延遲退房 1 小時。",
+        foot: "Neverland Stay · Seoul · 住客感謝計畫",
+        copied: "已複製到剪貼簿"
+      },
+      "zh-CN": {
+        title: "分享您的首尔之旅，领取一份心意",
+        sub: "记录在 Neverland Stay 的入住体验，致赠韩国 Olive Young ₩10,000 电子礼券。",
+        roomLabel: "入住房型",
+        igKicker: "步骤 1 · Instagram / Threads",
+        igDesc: "一键复制下方文案与标签，发布时附上房间照片即可。",
+        igCaption: (room, tag) =>
+          `这次首尔旅行入住 @neverlandstay.kr 的 ${room}，空间宽敞干净，住得很舒心！\n#NeverlandStay #首尔住宿 #首尔旅行 ${tag}`,
+        igCopy: "复制文案",
+        igOpen: "打开 Instagram",
+        threadsLabel: "Threads · 8 家住宿总览链接",
+        threadsCopy: "复制 Threads 链接",
+        xhsKicker: "步骤 1 · 小红书推荐",
+        xhsTitle: "小红书 Xiaohongshu",
+        xhsDesc: "一键复制下方笔记模板（已包含 Trip.com / 携程搜索名，请勿添加外部网址）。",
+        xhsCaption: (room, zhTag) =>
+          `这次首尔行住在 ${room}，空间宽敞干净，很适合朋友或家人一起入住。\nTrip.com 搜: Seoul Neverland（携程搜索「Seoul Neverland」就能找到）\n${zhTag} #首尔民宿 #首尔住宿 #首尔旅行 #韩国自由行`,
+        xhsCopy: "复制笔记模板",
+        xhsOpen: "打开小红书",
+        submitKicker: "步骤 2 · 领取礼券",
+        submitTitle: "通过邮箱发送笔记链接",
+        submitDesc: "点击下方按钮会自动填好房型主题，粘贴您的公开笔记链接发送即可。",
+        mailtoLabel: "发送笔记链接",
+        copyEmail: "复制邮箱",
+        mailSubject: (room) => `[Neverland ${room} 分享礼券]`,
+        mailBody: (room) =>
+          `房型：${room}\n预订姓名：\n入住日期：\n笔记链接：\n`,
+        termsTitle: "参与说明",
+        terms: [
+          "3 张以上照片或 15 秒以上视频，配 2–3 句真实入住感受。",
+          "需为公开账号，且笔记保留 24 小时以上。",
+          "每位入住朋友限领 1 张（每笔预订最多 3 张）。"
+        ],
+        checkoutNote:
+          "请在退房前至少 1 天提交链接，审核确认后 24 小时内通过邮件发放 Olive Young ₩10,000 条码券（限韩国门店使用）。若临近回国，也可改领下次入住优惠或视房态延迟退房 1 小时。",
+        foot: "Neverland Stay · Seoul · 住客回馈计划",
+        copied: "已复制到剪贴板"
+      },
+      ja: {
+        title: "ご滞在の思い出に、ささやかな贈り物を",
+        sub: "Neverland Stayでの滞在をシェアいただくと、韓国オリーブヤング1万ウォン券をお届けします。",
+        roomLabel: "ご宿泊のお部屋",
+        igKicker: "ステップ 1 · Instagram / Threads",
+        igDesc: "下の文章とハッシュタグをコピーして、お写真と一緒に投稿してください。",
+        igCaption: (room, tag) =>
+          `ソウル旅行で @neverlandstay.kr の ${room} に滞在しました。広くて清潔でとても快適でした！\n#NeverlandStay #ソウル宿泊 #韓国旅行 #ソウル旅行 ${tag}`,
+        igCopy: "文章をコピー",
+        igOpen: "Instagramを開く",
+        threadsLabel: "Threads · 8施設まとめリンク",
+        threadsCopy: "Threadsリンクをコピー",
+        xhsKicker: "ステップ 1 · 小紅書（RED）",
+        xhsTitle: "小紅書 Xiaohongshu",
+        xhsDesc: "Trip.com検索名入りの本文をコピーできます（外部URLは入れないでください）。",
+        xhsCaption: (room, zhTag) =>
+          `这次首尔行住在 ${room}，空间宽敞干净，很适合朋友或家人一起入住。\nTrip.com 搜: Seoul Neverland（携程搜索「Seoul Neverland」就能找到）\n${zhTag} #首尔民宿 #首尔住宿 #首尔旅行`,
+        xhsCopy: "本文をコピー",
+        xhsOpen: "小紅書を開く",
+        submitKicker: "ステップ 2 · ギフト受取",
+        submitTitle: "投稿リンクをメールで送る",
+        submitDesc: "下のボタンを押すと件名にお部屋名が自動入力されます。投稿リンクを貼って送信するだけです。",
+        mailtoLabel: "リンクを送信",
+        copyEmail: "メールをコピー",
+        mailSubject: (room) => `[Neverland ${room} SNS Gift]`,
+        mailBody: (room) =>
+          `Room: ${room}\nGuest name:\nCheck-in date:\nPost link:\n`,
+        termsTitle: "ご参加の条件",
+        terms: [
+          "お写真3枚以上または15秒以上の動画＋ご感想2〜3行以上。",
+          "公開アカウントで、24時間以上の掲載保持。",
+          "お1人様1枚（1予約あたり最大3枚まで）。"
+        ],
+        checkoutNote:
+          "韓国国内でご利用いただけるよう、チェックアウト1日前までの送信をおすすめします。ご帰国直前の場合は、次回割引または空室状況により1時間レイトチェックアウトへ変更可能です。",
+        foot: "Neverland Stay · Seoul · Guest Appreciation",
+        copied: "コピーしました"
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const paramRoom = (params.get("room") || "").toLowerCase();
+    const paramLang = params.get("lang") || "";
+
+    let currentRoom = ROOMS.some(r => r.id === paramRoom) ? paramRoom : "park";
+    let currentLang = COPY[paramLang] ? paramLang : "en";
+
+    const roomSelect = document.getElementById("roomSelect");
+    ROOMS.forEach(r => {
+      const opt = document.createElement("option");
+      opt.value = r.id;
+      opt.textContent = r.label;
+      if (r.id === currentRoom) opt.selected = true;
+      roomSelect.appendChild(opt);
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 1900);
+    }
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast(COPY[currentLang].copied);
+      if (btn && btn.classList.contains("btn-primary")) {
+        btn.classList.add("copied");
+        setTimeout(() => btn.classList.remove("copied"), 1300);
+      }
+    }
+
+    function render() {
+      const t = COPY[currentLang];
+      const room = ROOMS.find(r => r.id === currentRoom) || ROOMS[0];
+
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.setAttribute("aria-selected", b.dataset.lang === currentLang ? "true" : "false");
+      });
+
+      document.getElementById("heroTitle").textContent = t.title;
+      document.getElementById("heroSub").textContent = t.sub;
+      document.getElementById("roomLabel").textContent = t.roomLabel;
+
+      document.getElementById("igKicker").textContent = t.igKicker;
+      document.getElementById("igDesc").textContent = t.igDesc;
+      const igText = t.igCaption(room.label, room.tag);
+      document.getElementById("igSnippet").textContent = igText;
+      const igCopyBtn = document.getElementById("igCopyBtn");
+      igCopyBtn.textContent = t.igCopy;
+      igCopyBtn.onclick = () => copyText(igText, igCopyBtn);
+      document.getElementById("igOpenLink").textContent = t.igOpen;
+      document.getElementById("threadsLinkLabel").textContent = t.threadsLabel;
+      document.getElementById("threadsLinkUrl").textContent = THREADS_LINK;
+      const threadsCopyBtn = document.getElementById("threadsCopyBtn");
+      threadsCopyBtn.textContent = t.threadsCopy;
+      threadsCopyBtn.onclick = () => copyText(THREADS_LINK, threadsCopyBtn);
+
+      document.getElementById("xhsKicker").textContent = t.xhsKicker;
+      document.getElementById("xhsTitle").textContent = t.xhsTitle;
+      document.getElementById("xhsDesc").textContent = t.xhsDesc;
+      const xhsText = t.xhsCaption(room.label, room.zhTag);
+      document.getElementById("xhsSnippet").textContent = xhsText;
+      const xhsCopyBtn = document.getElementById("xhsCopyBtn");
+      xhsCopyBtn.textContent = t.xhsCopy;
+      xhsCopyBtn.onclick = () => copyText(xhsText, xhsCopyBtn);
+      document.getElementById("xhsOpenLink").textContent = t.xhsOpen;
+
+      document.getElementById("submitKicker").textContent = t.submitKicker;
+      document.getElementById("submitTitle").textContent = t.submitTitle;
+      document.getElementById("submitDesc").textContent = t.submitDesc;
+      document.getElementById("copyEmailBtn").textContent = t.copyEmail;
+      document.getElementById("copyEmailBtn").onclick = () => copyText(EMAIL);
+
+      const mailtoBtn = document.getElementById("mailtoBtn");
+      mailtoBtn.textContent = t.mailtoLabel;
+      mailtoBtn.href =
+        "mailto:" + EMAIL +
+        "?subject=" + encodeURIComponent(t.mailSubject(room.label)) +
+        "&body=" + encodeURIComponent(t.mailBody(room.label));
+
+      document.getElementById("termsTitle").textContent = t.termsTitle;
+      const list = document.getElementById("termsList");
+      list.innerHTML = "";
+      t.terms.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      });
+
+      document.getElementById("checkoutNote").textContent = t.checkoutNote;
+      document.getElementById("footText").textContent = t.foot;
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        render();
+      });
+    });
+
+    roomSelect.addEventListener("change", () => {
+      currentRoom = roomSelect.value;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
