@@ -72,6 +72,11 @@ h3{font-size:15px;font-weight:600;color:#7c500d;background:#fbf7fd;border-bottom
 .choose{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-block:24px}
 .choose button{background:none;border:0;padding:0;text-align:left;font-weight:600}
 .choose img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:6px;border-radius:8px}
+.gimg{display:block;width:100%;height:auto;border-radius:12px;margin:12px 0;border:1px solid rgba(0,0,0,.08)}
+.body img.gimg{border-radius:12px;margin:12px 0}
+.copy-btn{display:block;width:100%;min-height:50px;border:0;border-radius:8px;background:var(--gold);color:var(--plum);font-weight:700;font-size:16px;padding:8px 12px;cursor:pointer}
+.copy-btn.sub{background:#fff;color:var(--plum);border:1px solid var(--plum)}
+.copy-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style>
 </head>
 <body>
@@ -91,6 +96,32 @@ const ADDRESS = {
 // 비워 두면 초안에서는 'ask' 모습으로 보이고, 공개할 때는 숨겨집니다
 const PARKING = {
   prime:'ask', dmc:'ask', lounge:'ask', central:'ask', park:'ask', signature:'ask', terrace:'ask', jongno:''
+};
+
+// ===== 섹션 안내 이미지: 섹션 id → 숙소 → manual/assets/ 파일명 =====
+const SEC_IMGS = {
+  car: { signature:['signature-parking.jpg'] },
+  trash: { prime:['artvil-trash-guide.jpg'], dmc:['artvil-trash-guide.jpg'], lounge:['artvil-trash-guide.jpg'], central:['artvil-trash-guide.jpg'], signature:['signature-trash.jpg'], park:['park-trash-guide.jpg'], terrace:['terrace-trash-guide.jpg'] },
+  heat: { prime:['prime-boiler.jpg'], dmc:['dmc-boiler.jpg','dmc-boiler-guide.jpg'], lounge:['lounge-boiler.jpg'], central:['central-boiler.jpg'], signature:['signature-boiler.jpg'], park:['park-boiler.jpg'] },
+  tv: { prime:['prime-netflix.jpg'], dmc:['dmc-netflix.jpg'], lounge:['lounge-netflix.jpg'], central:['central-netflix.jpg'], signature:['signature-netflix.jpg'], park:['park-netflix-guide.jpg','park-netflix-profile.jpg'] },
+  wifi: { prime:['prime-wifi-qr.jpg'], dmc:['dmc-wifi-qr.jpg'], lounge:['lounge-wifi-qr.jpg'], central:['central-wifi-qr.jpg'], signature:['signature-wifi-qr.jpg'], park:['park-wifi-qr.jpg'], terrace:['terrace-wifi-info.jpg'] }
+};
+const IMG_ALT = {
+  car:['주차장 사진','停車場照片','Parking lot','駐車場の写真'],
+  trash:['쓰레기 배출 안내','垃圾分類指南','Trash disposal guide','ゴミ出しの案内'],
+  heat:['보일러 사용 안내','鍋爐使用說明','Boiler guide','ボイラー使用方法'],
+  tv:['Netflix 이용 안내','Netflix 使用指南','Netflix guide','Netflix の使い方'],
+  wifi:['와이파이 정보','Wi-Fi 資訊','Wi-Fi information','Wi-Fi 情報']
+};
+// ===== 와이파이 1탭 복사: 숙소별 SSID / 비밀번호 =====
+const WIFI = {
+  prime:{ssid:'neverland prime',pw:'land0601!!'},
+  dmc:{ssid:'neverland_dmc_5G',pw:'land0501!!'},
+  lounge:{ssid:'neverland_lounge_5G',pw:'neverland0401'},
+  central:{ssid:'neverland central 5G',pw:'land0402!!'},
+  signature:{ssid:'neverland signature',pw:'land0401!!'},
+  park:{ssid:'neverland park 5G',pw:'landpark!!'},
+  terrace:{ssid:'U+Net3C64_5G',pw:'neverland1410'}
 };
 
 // 입국 서류용 실제 주소가 길 찾기 주소와 다른 숙소
@@ -136,10 +167,10 @@ const FILL = {
       en:'<p class="note">All fares below are for <b>Incheon Airport</b>. <b>Gimpo Airport</b> is closer and usually costs less, so please ask the driver when you book.</p><p><b>7-seater van</b> (driver: Baek Song-cheol, speaks Chinese)</p><img src="'+VAN_IMG+'" alt="7-seater van and its luggage space"><ul><li><b>1–4 people</b>: KRW 70,000 one way</li><li><b>5–6 people</b>: KRW 80,000 one way, if all your luggage fits</li><li><b>Luggage</b>: about five 28-inch suitcases plus two carry-ons at most, depending on size.</li><li><b>Payment</b>: pay the driver directly in cash. Please have Korean won ready.</li><li><b>Round trip</b>: you can book both ways from the start.</li></ul><p>When you tap a button, <b>a booking message with this home\'s address is copied for you</b> and the chat with the driver opens. <b>Paste</b> it, fill in the date, number of people and other blanks, and send.</p><p><a class="go" href="https://wa.me/qr/XXSIS7UESWHDI1" target="_blank" rel="noopener">Contact on WhatsApp</a></p><p><a class="go" href="https://u.wechat.com/kIgLfaRoZrELN1ado8zZ2Lo?s=2" target="_blank" rel="noopener">Contact on WeChat</a></p><p><b>9-seater van</b> — choose this if your luggage will not fit in the 7-seater, or if you are 7 to 8 people.</p><ul><li><b>Up to 6 people</b>: KRW 90,000 one way</li><li><b>7–8 people</b>: KRW 100,000 one way (8 people at most)</li><li>All your luggage must fit in the van. Tell us the number of people and the size and number of suitcases in advance.</li><li>Pay the driver directly in cash, as with the 7-seater.</li></ul><p>The driver (YOUNGBUM) can be reached on <b>WeChat</b>. The message is copied automatically here, too.</p><p><a class="go" href="https://u.wechat.com/kF2NTeIMHcncrqIQQt-UpYo" target="_blank" rel="noopener">Contact the 9-seater on WeChat</a></p><img src="'+VAN9_QR+'" alt="WeChat QR code of the 9-seater driver" style="width:190px;margin-inline:auto"><p>If the button does not open, save this QR code and load it in WeChat with Scan.</p><p class="note"><b>No WeChat?</b> Message us and we will connect you with the driver. For 9 or more people, we will help you arrange two vans.</p><p><b>When extra charges apply (both vans)</b></p><p>The basic fare covers <b>one pick-up at one place</b>, with everyone on board <b>within 90 minutes of landing</b>.</p><ul><li><b>More than 90 minutes after landing</b>: KRW 20,000 for every 30 minutes. Even 10 minutes over counts as 30 minutes.</li><li><b>Child car seat (optional, on request)</b>: KRW 20,000 extra per seat</li><li><b>Pick-up at two places, such as Terminal 1 and Terminal 2</b>: KRW 20,000 extra</li></ul><p class="note">If immigration or baggage claim takes long, message the driver right away. Please mention a car seat or a second terminal when you book.</p>',
       ja:'<p class="note">下記の料金はすべて<b>仁川空港</b>からの料金です。<b>金浦空港</b>は近いため通常はより安くなります。ご予約の際に運転手さんへご確認ください。</p><p><b>7人乗り送迎車</b>（白松哲ドライバー、中国語対応可）</p><img src="'+VAN_IMG+'" alt="7人乗り送迎車と荷物スペース"><ul><li><b>1〜4名</b>：片道 70,000ウォン</li><li><b>5〜6名</b>：片道 80,000ウォン（荷物がすべて載る場合）</li><li><b>荷物</b>：28インチのスーツケース5個と機内持ち込み用2個ほどが上限です。大きさによって変わります。</li><li><b>お支払い</b>：運転手さんに現金で直接お支払いください。ウォンの現金をご用意ください。</li><li><b>往復</b>：最初から往復で予約できます。</li></ul><p>ボタンを押すと、<b>宿の住所が入った予約メッセージが自動でコピー</b>され、運転手さんとのチャットが開きます。<b>貼り付け</b>て、日時や人数などの空欄を埋めて送ってください。</p><p><a class="go" href="https://wa.me/qr/XXSIS7UESWHDI1" target="_blank" rel="noopener">WhatsAppで連絡する</a></p><p><a class="go" href="https://u.wechat.com/kIgLfaRoZrELN1ado8zZ2Lo?s=2" target="_blank" rel="noopener">WeChatで連絡する</a></p><p><b>9人乗り送迎車</b> — 荷物が多く7人乗りに載りきらない場合や、7〜8名でお越しの場合にお選びください。</p><ul><li><b>6名まで</b>：片道 90,000ウォン</li><li><b>7〜8名</b>：片道 100,000ウォン（最大8名）</li><li>荷物がすべて車に載る必要があります。人数とスーツケースの大きさ、個数を事前にお知らせください。</li><li>お支払いは7人乗りと同じく、運転手さんに現金で直接お願いします。</li></ul><p>運転手さん（YOUNGBUM）には <b>WeChat</b> で連絡できます。こちらもボタンを押すとメッセージが自動でコピーされます。</p><p><a class="go" href="https://u.wechat.com/kF2NTeIMHcncrqIQQt-UpYo" target="_blank" rel="noopener">9人乗りにWeChatで連絡する</a></p><img src="'+VAN9_QR+'" alt="9人乗りの運転手さんのWeChat QRコード" style="width:190px;margin-inline:auto"><p>ボタンが開かない場合は、このQRコードを保存し、WeChatのスキャンで読み込んでください。</p><p class="note"><b>WeChatをお使いでない方</b>は、私たちにメッセージをください。運転手さんにおつなぎします。9名以上の場合は、2台に分かれてご乗車いただけるようお手伝いします。</p><p><b>追加料金がかかる場合（7人乗り・9人乗り共通）</b></p><p>基本料金は、<b>1か所で1回のお迎え</b>、かつ<b>飛行機の着陸後90分以内にご乗車</b>いただく場合の料金です。</p><ul><li><b>着陸後90分を過ぎた場合</b>：30分ごとに20,000ウォン追加。10分過ぎただけでも30分として計算されます。</li><li><b>チャイルドシート（ご希望の方のみ）</b>：1台につき20,000ウォン追加</li><li><b>第1ターミナルと第2ターミナルなど、お迎えが2か所の場合</b>：20,000ウォン追加</li></ul><p class="note">入国審査や荷物の受け取りに時間がかかるときは、すぐに運転手さんにメッセージでお知らせください。チャイルドシートやターミナル間の移動は、ご予約の際にお伝えください。</p>'},
     gate: {   // 현관 잠금이 있는 5곳: 프라임, DMC, 라운지, 센트럴, 시그니처
-      ko:'<p>건물 현관 비밀번호는 <b>오시기 전에 메시지로 미리</b> 보내드려요. 입실 시간보다 일찍 오셔서 짐을 맡기실 때도 이 번호로 들어오시면 됩니다.</p><p class="note">이웃이 함께 사는 건물이에요. 비밀번호는 일행끼리만 알고 계셔 주세요.</p>',
-      tw:'<p>我們會在<b>您抵達前以訊息</b>傳送大樓大門密碼。若提早抵達寄放行李，也可以用這組密碼進入大樓。</p><p class="note">這棟大樓也有其他住戶，請勿將密碼告訴同行者以外的人。</p>',
-      en:'<p>We will send you the building entrance code <b>by message before you arrive</b>. You can also use it if you come early to drop off your luggage.</p><p class="note">Neighbors live in this building too, so please share the code only within your group.</p>',
-      ja:'<p>建物入口の暗証番号は、<b>ご到着前にメッセージ</b>でお送りします。早めに着いて荷物を預ける際も、この番号でお入りいただけます。</p><p class="note">ほかの住民の方も暮らす建物です。暗証番号はご一行の中だけでご利用ください。</p>'},
+      ko:'<p>건물 현관 비밀번호는 <b>7899#</b>이에요. 입실 시간보다 일찍 오셔서 짐을 맡기실 때도 이 번호로 들어오시면 됩니다.</p><p class="note">이웃이 함께 사는 건물이에요. 비밀번호는 일행끼리만 알고 계셔 주세요.</p>',
+      tw:'<p>大樓大門密碼是 <b>7899#</b>。若提早抵達寄放行李，也可以用這組密碼進入大樓。</p><p class="note">這棟大樓也有其他住戶，請勿將密碼告訴同行者以外的人。</p>',
+      en:'<p>The building entrance code is <b>7899#</b>. You can also use it if you come early to drop off your luggage.</p><p class="note">Neighbors live in this building too, so please share the code only within your group.</p>',
+      ja:'<p>建物入口の暗証番号は <b>7899#</b> です。早めに着いて荷物を預ける際も、この番号でお入りいただけます。</p><p class="note">ほかの住民の方も暮らす建物です。暗証番号はご一行の中だけでご利用ください。</p>'},
     door: {
       ko:'<p>객실 비밀번호는 호수마다 달라서 <b>입실 당일 메시지로 따로</b> 보내드려요.</p>',
       tw:'<p>每個房間的密碼都不同，我們會在<b>入住當天另外傳訊息</b>給您。</p>',
@@ -153,6 +184,7 @@ const FILL = {
   },
   // 프라임·DMC·라운지·센트럴 공통 (아트빌 4개 호실)
   sameBuilding: {
+    bag: {ko:'<p>입실 시간보다 일찍 오셨을 때도, 퇴실하신 뒤에도 짐을 맡기실 수 있어요. 필요하시면 <b>맡기실 시간을 미리 메시지로</b> 알려 주세요.</p><p>건물 현관 비밀번호는 <b>7899#</b>이에요. 입실 전에 짐을 맡기러 먼저 오셔도 이 번호로 건물 안에 들어오시면 됩니다.</p><p class="note">이웃이 함께 사는 건물이에요. 비밀번호는 일행끼리만 알고 계셔 주세요. 여권, 현금, 전자기기 같은 귀중품은 꼭 직접 가지고 다녀 주세요.</p>', tw:'<p>無論是提早抵達，或是退房之後，都可以寄放行李。如有需要，請<b>事先傳訊息告訴我們寄放時間</b>。</p><p>大樓大門密碼是 <b>7899#</b>。提早來寄放行李時，也可以用這組密碼進入大樓。</p><p class="note">這棟大樓也有其他住戶，請勿將密碼告訴同行者以外的人。護照、現金、電子產品等貴重物品，請務必隨身攜帶。</p>', en:'<p>You can leave your luggage with us if you arrive early, and also after you check out. If you need this, please <b>message us the time in advance</b>.</p><p>The building entrance code is <b>7899#</b>. You can also use it to enter the building if you come early to drop off your luggage.</p><p class="note">Neighbors live in this building too, so please share the code only within your group. Always keep valuables such as passports, cash and electronics with you.</p>', ja:'<p>チェックイン前に早く着いたときも、チェックアウト後も、荷物をお預けいただけます。ご希望の場合は、<b>お預けの時間を事前にメッセージ</b>でお知らせください。</p><p>建物入口の暗証番号は <b>7899#</b> です。早めに荷物を預けに来られる際も、この番号で建物にお入りいただけます。</p><p class="note">ほかの住民の方も暮らす建物です。暗証番号はご一行の中だけでご利用ください。パスポート、現金、電子機器などの貴重品は、必ずご自身でお持ちください。</p>'},
     train: {ko:"<p><b>인천공항 → DMC역</b>: 공항철도(AREX) <b>일반열차</b>를 타면 환승 없이 약 50분이에요. 직통열차는 DMC역에 서지 않아요.</p><p><b>DMC역 9번 출구</b>로 나와 도보 약 5분이에요. 9번 출구에는 에스컬레이터와 엘리베이터가 있어요.</p>", tw:"<p><b>仁川機場 → DMC 站</b>：搭乘機場鐵道（AREX）<b>普通列車</b>，不用換車約 50 分鐘。直達列車不停靠 DMC 站。</p><p>從 <b>DMC 站 9 號出口</b>出來，步行約 5 分鐘。9 號出口有電扶梯和電梯。</p>", en:"<p><b>Incheon Airport → DMC Station</b>: Take the Airport Railroad (AREX) <b>all-stop train</b>; it takes about 50 minutes with no transfer. The express train does not stop at DMC Station.</p><p>Come out of <b>Exit 9 of DMC Station</b> and walk about 5 minutes. Exit 9 has an escalator and an elevator.</p>", ja:"<p><b>仁川空港 → DMC駅</b>：空港鉄道（AREX）の<b>一般列車</b>に乗ると、乗り換えなしで約50分です。直通列車はDMC駅に停まりません。</p><p><b>DMC駅9番出口</b>を出て徒歩約5分です。9番出口にはエスカレーターとエレベーターがあります。</p>"},
     delivery: {ko:"<p>식탁 위의 <b>Korea Delivery Guide QR</b>를 휴대폰으로 스캔해 보세요. 주소가 자동으로 입력되고, 영어·중국어·일본어로 이용할 수 있어요. 결제는 페이팔·신용카드로 하고, 보통 30~60분 안에 도착해요.</p>", tw:"<p>請用手機掃描餐桌上的 <b>Korea Delivery Guide QR</b>。地址會自動填入，支援英文、中文、日文。可用 PayPal 或信用卡付款，通常 30~60 分鐘送達。</p>", en:"<p>Scan the <b>Korea Delivery Guide QR</b> on the dining table with your phone. Your address is filled in automatically, and it works in English, Chinese and Japanese. Pay with PayPal or a credit card; delivery usually takes 30–60 minutes.</p>", ja:"<p>ダイニングテーブルの <b>Korea Delivery Guide QR</b> をスマホで読み取ってください。住所が自動で入力され、英語・中国語・日本語で利用できます。お支払いは PayPal またはクレジットカードで、通常30〜60分ほどで届きます。</p>"},
     food: {ko:"<li><b>우노네(uno:ne)</b> — 파스타 (월드컵북로48길 33-7)</li><li><b>빅포1982 상암점</b> — 쌀국수</li><li><b>색동저고리</b> — 한정식</li><li><b>목구멍 상암 DMC</b> — 고기</li><li><b>뉴욕베이글&피자 상암점</b> — 베이글·피자 (매봉산로 72)</li><li><b>한촌설렁탕 상암점</b> — 설렁탕</li><li><b>역전할머니맥주 상암점</b> — 맥주·안주</li><li><b>삼덕통닭 상암점</b> — 치킨</li></ul><p><b>마트</b>: 하나로마트 서울농협 상암점(서울 마포구 월드컵북로 356) — 도보 약 3분</p>", tw:"<li><b>우노네(uno:ne)</b> — 義大利麵（월드컵북로48길 33-7）</li><li><b>빅포1982 上岩店</b> — 越南河粉</li><li><b>색동저고리</b> — 韓定食</li><li><b>목구멍 上岩 DMC</b> — 烤肉</li><li><b>뉴욕베이글&피자 上岩店</b> — 貝果·披薩（매봉산로 72）</li><li><b>한촌설렁탕 上岩店</b> — 雪濃湯</li><li><b>역전할머니맥주 上岩店</b> — 啤酒·下酒菜</li><li><b>삼덕통닭 上岩店</b> — 炸雞</li></ul><p><b>超市</b>：하나로마트 서울농협 上岩店（首爾麻浦區 월드컵북로 356）— 步行約 3 分鐘</p>", en:"<li><b>우노네(uno:ne)</b> — pasta (33-7 World Cup buk-ro 48-gil, Mapo-gu)</li><li><b>빅포1982 Sangam</b> — rice noodles</li><li><b>색동저고리</b> — Korean set meal (hanjeongsik)</li><li><b>목구멍 Sangam DMC</b> — Korean BBQ</li><li><b>뉴욕베이글&피자 Sangam (New York Bagel &amp; Pizza)</b> — bagels &amp; pizza (72 Maebongsan-ro, Mapo-gu)</li><li><b>한촌설렁탕 Sangam</b> — seolleongtang (beef bone soup)</li><li><b>역전할머니맥주 Sangam</b> — beer and bar snacks</li><li><b>삼덕통닭 Sangam</b> — fried chicken</li></ul><p><b>Supermarket</b>: 하나로마트 서울농협 Sangam (356 World Cup buk-ro, Mapo-gu) — about 3 min on foot</p>", ja:"<li><b>우노네(uno:ne)</b> — パスタ（월드컵북로48길 33-7）</li><li><b>빅포1982 サンアム店</b> — フォー（ベトナム麺）</li><li><b>색동저고리</b> — 韓定食</li><li><b>목구멍 サンアムDMC</b> — 焼肉</li><li><b>뉴욕베이글&피자 サンアム店</b> — ベーグル・ピザ（매봉산로 72）</li><li><b>한촌설렁탕 サンアム店</b> — ソルロンタン</li><li><b>역전할머니맥주 サンアム店</b> — ビール・おつまみ</li><li><b>삼덕통닭 サンアム店</b> — チキン</li></ul><p><b>スーパー</b>：하나로마트 서울농협 サンアム店（ソウル市マポ区 월드컵북로 356）— 徒歩約3分</p>"},
@@ -204,6 +236,7 @@ const FILL = {
   },
   // 상암 (시그니처 · 파크)
   signature: { bath: BATH,
+    bag: {ko:'<p>입실 시간보다 일찍 오셨을 때도, 퇴실하신 뒤에도 짐을 맡기실 수 있어요. 필요하시면 <b>맡기실 시간을 미리 메시지로</b> 알려 주세요.</p><p>건물 현관 비밀번호는 <b>7899#</b>이에요. 입실 전에 짐을 맡기러 먼저 오셔도 이 번호로 건물 안에 들어오시면 됩니다.</p><p class="note">이웃이 함께 사는 건물이에요. 비밀번호는 일행끼리만 알고 계셔 주세요. 여권, 현금, 전자기기 같은 귀중품은 꼭 직접 가지고 다녀 주세요.</p>', tw:'<p>無論是提早抵達，或是退房之後，都可以寄放行李。如有需要，請<b>事先傳訊息告訴我們寄放時間</b>。</p><p>大樓大門密碼是 <b>7899#</b>。提早來寄放行李時，也可以用這組密碼進入大樓。</p><p class="note">這棟大樓也有其他住戶，請勿將密碼告訴同行者以外的人。護照、現金、電子產品等貴重物品，請務必隨身攜帶。</p>', en:'<p>You can leave your luggage with us if you arrive early, and also after you check out. If you need this, please <b>message us the time in advance</b>.</p><p>The building entrance code is <b>7899#</b>. You can also use it to enter the building if you come early to drop off your luggage.</p><p class="note">Neighbors live in this building too, so please share the code only within your group. Always keep valuables such as passports, cash and electronics with you.</p>', ja:'<p>チェックイン前に早く着いたときも、チェックアウト後も、荷物をお預けいただけます。ご希望の場合は、<b>お預けの時間を事前にメッセージ</b>でお知らせください。</p><p>建物入口の暗証番号は <b>7899#</b> です。早めに荷物を預けに来られる際も、この番号で建物にお入りいただけます。</p><p class="note">ほかの住民の方も暮らす建物です。暗証番号はご一行の中だけでご利用ください。パスポート、現金、電子機器などの貴重品は、必ずご自身でお持ちください。</p>'},
     car: {ko:"<p>네버랜드 시그니처가 위치한 월드빌 건물 1층 주차장을 이용하실 수 있습니다. (빨간 '하나마토' 건물 바로 오른쪽)</p><p>주차하실 <b>차량 번호를 미리 알려주시면</b> 주차 관리인에게 전달해 두겠습니다.</p><ul><li><b>첫 번째 차량</b>: 숙박 기간 중 무료</li><li><b>추가 차량</b>: 1대당 1일 10,000원 (특별 협의 요금)</li></ul><p class=\"note\">추가 차량 주차비는 계좌 입금(안내 메시지로 계좌 전달) 또는 예약 앱 추가 요금 요청으로 결제하실 수 있습니다. 외부 차량으로 주차가 어려우시면 언제든 메시지로 연락 주세요.</p>", tw:"<p>可使用 Neverland Signature 所在大樓（월드빌）1 樓停車場（紅色「하나마토」招牌建築正右側）。</p><p>請<b>事先傳訊息提供車牌號碼</b>，我們會幫您通知停車管理員。</p><ul><li><b>第一輛車</b>：入住期間免費</li><li><b>額外車輛</b>：每輛每日 10,000 韓元（協議優惠價）</li></ul><p class=\"note\">額外停車費可透過銀行轉帳（帳號將於訊息提供）或預訂平台追加費用付款。若因外部車輛導致不便，歡迎隨時傳訊息聯絡我們。</p>", en:"<p>You may use the 1st-floor parking lot of the World Ville building where Neverland Signature is located (just to the right of the red '하나마토 / Hanamato' building).</p><p>Please <b>send us your license plate number in advance</b> so we can register it with the parking manager.</p><ul><li><b>First car</b>: Free during your stay</li><li><b>Additional cars</b>: ₩10,000 per car per day (special guest rate)</li></ul><p class=\"note\">Additional parking can be paid by bank transfer (account details sent by message) or through an extra charge request in your booking app. If parking is tight due to outside cars, please message us anytime.</p>", ja:"<p>ネバーランド・シグネチャーが入る建物（ワールドビル）1階の駐車場をご利用いただけます（赤い「하나마토」看板の建物のすぐ右側です）。</p><p><b>車両番号を事前にメッセージでお知らせいただければ</b>、駐車場の管理人さんへお伝えしておきます。</p><ul><li><b>1台目</b>：ご滞在中は無料</li><li><b>追加車両</b>：1台につき1日 10,000ウォン（特別料金）</li></ul><p class=\"note\">追加車両の料金は、銀行振込（口座はメッセージでご案内）または予約アプリの追加請求でお支払いいただけます。外部の車で停めにくい場合は、いつでもメッセージでご連絡ください。</p>"},
     door: {ko:"<p><b>입실 시간은 오후 3시예요.</b> 객실 비밀번호는 호실마다 달라서 입실 당일 메시지로 따로 보내드려요. 오후 2시경에 보내드려요.</p>", tw:"<p><b>入住時間為下午 3 點。</b>各房間密碼不同，我們會在入住當天另外用訊息寄給您（約下午 2 點）。</p>", en:"<p><b>Check-in time is 3:00 PM.</b> Each home has its own door code, so we will message you your code on the day of check-in (around 2:00 PM).</p>", ja:"<p><b>チェックイン時間は午後3時です。</b>お部屋の暗証番号はそれぞれ異なるため、チェックイン当日に個別にメッセージでお送りします（午後2時ごろ）。</p>"},
     wifi: {ko:"<p><b>와이파이 이름(SSID):</b> neverland signature<br><b>비밀번호:</b> land0401!!</p>", tw:"<p><b>Wi-Fi 名稱（SSID）：</b> neverland signature<br><b>密碼：</b> land0401!!</p>", en:"<p><b>Wi-Fi name (SSID):</b> neverland signature<br><b>Password:</b> land0401!!</p>", ja:"<p><b>Wi-Fi の名前（SSID）：</b> neverland signature<br><b>パスワード：</b> land0401!!</p>"},
@@ -294,7 +327,7 @@ const CATS=[
   ['transit',['서울 시내에서 오는 길','從首爾市區前往','From elsewhere in Seoul','ソウル市内からの行き方'],'가까운 역과 나가는 출구, 버스 정류장 이름, 걸어오는 길 사진'],
   ]],
  ['arrive',['도착 · 입실','抵達入住','Check-in','到着'],[
-  ['gate',['건물 현관 들어오기','進入大樓','Entering the building','建物の入り方'],'건물 입구 사진, 엘리베이터나 계단 위치. 현관 비밀번호는 넣지 않기(오시기 전에 메시지로 미리)'],
+  ['gate',['건물 현관 들어오기','進入大樓','Entering the building','建物の入り方'],'건물 입구 사진, 엘리베이터나 계단 위치. 공동 현관 비밀번호(7899#)는 안내하고, 개별 객실 문 비밀번호는 넣지 않기'],
   ['door',['객실 들어가기','進入房間','Opening your door','お部屋の入り方'],'입실 시간을 첫 줄에 추가, 도어락 사진과 누르는 순서. 호수별 비밀번호는 넣지 않기']]],
  ['home',['숙소 안','住宿內','Your home','お部屋'],[
   ['#',['인터넷 · TV','網路與電視','Internet & TV','ネット・テレビ']],
@@ -342,7 +375,10 @@ const UI={
  msg:['콜밴 기사님께 보낼 메시지','傳給接駁車司機的訊息','Message for the van driver','送迎車の運転手さんへのメッセージ'],
  msgt:['복사해서 붙여넣고 빈칸을 채워 보내세요. 주소는 이미 들어 있어요.','複製貼上後填寫空白處再傳送。地址已經填好了。','Copy, paste and fill in the blanks. The address is already in it.','コピーして貼り付け、空欄を埋めて送ってください。住所は入力済みです。'],
  copym:['메시지 복사','複製訊息','Copy message','メッセージをコピー'],
- done:['복사했어요','已複製','Copied','コピーしました'],
+ cpw:['비밀번호 복사','複製密碼','Copy password','パスワードをコピー'],
+ cpssid:['SSID 복사','複製 SSID','Copy SSID','SSIDをコピー'],
+ regbtn:['주차 요청 복사','複製停車申請','Copy parking request','駐車リクエストをコピー'],
+ done:['복사 완료!','已複製！','Copied!','コピーしました！'],
  fail:['글을 길게 눌러 복사해 주세요','請長按文字複製','Press and hold the text to copy','文字を長押ししてコピーしてください'],
  hi:['네버랜드에 오신 걸 환영합니다. 궁금한 것이 생기면 여기서 바로 찾아보세요.','歡迎來到 Neverland。有任何疑問，都可以在這裡找到答案。','Welcome to Neverland. Whatever you need to know during your stay, start here.','ネバーランドへようこそ。気になることがあれば、まずここをご覧ください。'],
  help:['도움이 필요할 때','需要協助時','Need help?','お困りのとき'],
@@ -380,15 +416,21 @@ const todo=i=>DRAFT&&i[2]&&!(get(i[0])&&!['checkout','door','gate','bag'].includ
 let part='van';
 const addr=()=>ADDRESS[stay]||(DRAFT?'서울시 ○○구 ○○로 00 (주소를 넣어 주세요)':'');
 const note=()=>`안녕하세요. 콜밴 예약하고 싶습니다.\n\n날짜·시간 (Date, time):\n공항 (Airport):\n항공편 (Flight):\n인원 (People):\n짐 개수 (Bags):\n카시트 개수 (Child car seats, if needed):\n\n도착지: ${addr()}${ROUTE[stay]?'\n'+ROUTE[stay].driver:''}\n\n가능한지와 요금을 알려 주세요.`;
-const reg=()=>`안녕하세요. 숙소 이용 손님입니다. 주차 등록 부탁드립니다.\n\n차량 번호 (Plate number):\n차종 (Car model):\n들어오는 날짜·시간 (Arrival):\n나가는 날짜·시간 (Departure):`;
+const reg=()=>{const n=STAYS[stay].name;return [
+ `주차 요청드립니다!\n• 숙소: ${n}\n• 입실일: \n• 차량 번호: `,
+ `您好，想申請停車！\n• 住宿：${n}\n• 入住日期：\n• 車牌號碼：`,
+ `Parking request!\n• Property: ${n}\n• Check-in date: \n• License plate: `,
+ `駐車のお願いです！\n• 宿：${n}\n• チェックイン日：\n• 車両番号：`][x]};
 const pk=()=>PARKING[stay]||(DRAFT?'ask':'');
-const box=(k,t,sub,v,b)=>`<div class="copy"><h4>${t}</h4>${sub?`<p>${sub}</p>`:''}<p class="val" lang="ko">${v}</p><button data-k="${k}" aria-live="polite">${b}</button></div>`;
-const extra=id=>id==='addr'?(!addr()?'':(REAL[stay]?box('real',UI.form[x],UI.formt[x],REAL[stay],UI.copy[x])+box('addr',UI.go[x],'',addr(),UI.copy[x])+`<p class="note">${ROUTE[stay].note[x]}</p>`:box('addr',UI.addr[x],UI.both[x],addr(),UI.copy[x]))+`<p>${UI.tel[x]}</p>`):id==='car'?(pk()?`<p><b>${UI[pk()][x]}</b></p>`+(pk()==='ask'?box('reg',UI.reg[x],UI.regt[x],reg(),UI.copym[x]):''):''):!addr()?'':(['van','cab','taxi'].includes(id)?box('addr',UI.addr[x],id==='van'?'':UI.tip[x],addr(),UI.copy[x])+(ROUTE[stay]?`<p class="note">${ROUTE[stay].note[x]}</p>`+(id==='van'?'':box('way',UI.way[x],UI.wayt[x],ROUTE[stay].driver,UI.copyw[x])):''):'')+(id==='van'?box('msg',UI.msg[x],UI.msgt[x],note(),UI.copym[x]):'');
-const copy=async b=>{const v={msg:note,reg,addr,way:()=>ROUTE[stay].driver,real:()=>REAL[stay]}[b.dataset.k]();let ok=false;
+const box=(k,t,sub,v,b,lg)=>`<div class="copy"><h4>${t}</h4>${sub?`<p>${sub}</p>`:''}<p class="val" lang="${lg||'ko'}">${v}</p><button class="copy-btn" data-k="${k}" aria-live="polite">${b}</button></div>`;
+const extra=id=>id==='addr'?(!addr()?'':(REAL[stay]?box('real',UI.form[x],UI.formt[x],REAL[stay],UI.copy[x])+box('addr',UI.go[x],'',addr(),UI.copy[x])+`<p class="note">${ROUTE[stay].note[x]}</p>`:box('addr',UI.addr[x],UI.both[x],addr(),UI.copy[x]))+`<p>${UI.tel[x]}</p>`):id==='car'?(pk()?`<p><b>${UI[pk()][x]}</b></p>`+(pk()==='ask'?box('reg',UI.reg[x],UI.regt[x],reg(),UI.regbtn[x],HTML[x]):''):''):!addr()?'':(['van','cab','taxi'].includes(id)?box('addr',UI.addr[x],id==='van'?'':UI.tip[x],addr(),UI.copy[x])+(ROUTE[stay]?`<p class="note">${ROUTE[stay].note[x]}</p>`+(id==='van'?'':box('way',UI.way[x],UI.wayt[x],ROUTE[stay].driver,UI.copyw[x])):''):'')+(id==='van'?box('msg',UI.msg[x],UI.msgt[x],note(),UI.copym[x]):'');
+const copy=async b=>{const v={msg:note,reg,addr,way:()=>ROUTE[stay].driver,real:()=>REAL[stay],wifi:()=>WIFI[stay].pw,ssid:()=>WIFI[stay].ssid}[b.dataset.k]();let ok=false;
  try{await navigator.clipboard.writeText(v);ok=true}catch(e){const a=document.createElement('textarea');a.value=v;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(a);a.select();a.setSelectionRange(0,v.length);try{ok=document.execCommand('copy')}catch(e){}a.remove();b.focus({preventScroll:true})}
  const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=UI[ok?'done':'fail'][x];clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=o,2500)};
-const inner=i=>{if(!i[4])return i[0]==='car'?extra('car')+get('car')+todo(i):get(i[0])+extra(i[0])+todo(i);const l=i[4].filter(p=>DRAFT||get(p[0])),p=l.find(q=>q[0]===part)||l[0];
- return `<div class="ways">${l.map(q=>`<button data-p="${q[0]}" aria-pressed="${q===p}">${q[1][x]}</button>`).join('')}</div><p><b>${p[2][x]}</b></p>${get(p[0])}${extra(p[0])}${DRAFT&&(!get(p[0])||p[0]==='van')?`<div class="todo"><b>채울 내용</b>${p[3]}</div>`:''}`};
+const imgs=id=>((SEC_IMGS[id]&&SEC_IMGS[id][stay])||[]).map(n=>`<img class="gimg" src="assets/${n}" alt="${IMG_ALT[id][x]}" loading="lazy">`).join('');
+const wifiBtns=()=>WIFI[stay]?`<div class="copy-row"><button class="copy-btn" data-k="wifi" aria-live="polite">${UI.cpw[x]}</button><button class="copy-btn sub" data-k="ssid" aria-live="polite">${UI.cpssid[x]}</button></div>`:'';
+const inner=i=>{if(!i[4])return (i[0]==='car'?extra('car')+get('car'):get(i[0])+extra(i[0]))+(i[0]==='wifi'?wifiBtns():'')+imgs(i[0])+todo(i);const l=i[4].filter(p=>DRAFT||get(p[0])),p=l.find(q=>q[0]===part)||l[0];const b=get(p[0]),c=p[0]==='van'?b.lastIndexOf('<p class="note">'):-1,note=c>0&&b.endsWith('</p>')?b.slice(c):'',main=note?b.slice(0,c):b;
+ return `<div class="ways">${l.map(q=>`<button data-p="${q[0]}" aria-pressed="${q===p}">${q[1][x]}</button>`).join('')}</div><p><b>${p[2][x]}</b></p>${main}${extra(p[0])}${note}${DRAFT&&(!get(p[0])||p[0]==='van')?`<div class="todo"><b>채울 내용</b>${p[3]}</div>`:''}`};
 const way=id=>{part=id;document.querySelector('#i-airport .body').innerHTML=inner(CATS[0][2].find(i=>i[4]))};
 const show=id=>{if(['van','train','cab'].includes(id)&&document.getElementById('i-airport')){way(id);id='airport'}const d=document.getElementById('i-'+id);if(d){d.open=true;d.scrollIntoView();d.querySelector('summary').focus({preventScroll:true})}};
 function draw(){
