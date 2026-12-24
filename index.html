@@ -360,6 +360,14 @@
       margin-bottom: 14px;
     }
 
+    .submit-note {
+      margin: 12px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      overflow-wrap: anywhere;
+    }
+
     .email-pill {
       display: inline-block;
       max-width: 100%;
@@ -507,6 +515,7 @@
         <a class="btn btn-primary" id="mailtoBtn" href="mailto:cyflex6096@gmail.com"></a>
         <button class="btn btn-secondary" id="copyEmailBtn" type="button"></button>
       </div>
+      <p class="submit-note" id="submitNote"></p>
     </section>
 
     <section class="card">
@@ -625,6 +634,7 @@
         submitDesc: "Tap the button below to open your email app with your stay pre-filled. Just paste your post link and send.",
         mailtoLabel: "Send post link",
         copyEmail: "Copy email",
+        submitNote: "After emailing, please send us a quick \"Email sent!\" on your booking app so we can check right away.",
         mailSubject: (room) => `[Neverland ${room} SNS Gift]`,
         mailBody: (room) =>
           `Stay: ${room}\nGuest name:\nCheck-in date:\nPost link:\n`,
@@ -664,6 +674,7 @@
         submitDesc: "點下方按鈕會自動填入房型標題，只需貼上您的貼文連結並寄出。",
         mailtoLabel: "寄送貼文連結",
         copyEmail: "複製 Email",
+        submitNote: "寄出信件後，歡迎在訂房 App 留言「已寄信」，我們就能馬上為您確認。",
         mailSubject: (room) => `[Neverland ${room} SNS 活動]`,
         mailBody: (room) =>
           `房型：${room}\n訂房姓名：\n入住日期：\n貼文連結：\n`,
@@ -703,6 +714,7 @@
         submitDesc: "点击下方按钮会自动填好房型主题，粘贴您的公开笔记链接发送即可。",
         mailtoLabel: "发送笔记链接",
         copyEmail: "复制邮箱",
+        submitNote: "发送邮件后，请在预订 App 留言“已发邮件”，我们会立即为您核实。",
         mailSubject: (room) => `[Neverland ${room} 分享礼券]`,
         mailBody: (room) =>
           `房型：${room}\n预订姓名：\n入住日期：\n笔记链接：\n`,
@@ -742,6 +754,7 @@
         submitDesc: "下のボタンを押すと件名にお部屋名が自動入力されます。投稿リンクを貼って送信するだけです。",
         mailtoLabel: "リンクを送信",
         copyEmail: "メールをコピー",
+        submitNote: "メール送信後、予約アプリで「メール送信済み」と一言送っていただければすぐに確認します。",
         mailSubject: (room) => `[Neverland ${room} SNS Gift]`,
         mailBody: (room) =>
           `Room: ${room}\nGuest name:\nCheck-in date:\nPost link:\n`,
@@ -845,6 +858,7 @@
       document.getElementById("submitDesc").textContent = t.submitDesc;
       document.getElementById("copyEmailBtn").textContent = t.copyEmail;
       document.getElementById("copyEmailBtn").onclick = () => copyText(EMAIL);
+      document.getElementById("submitNote").textContent = t.submitNote;
 
       const mailtoBtn = document.getElementById("mailtoBtn");
       mailtoBtn.textContent = t.mailtoLabel;
