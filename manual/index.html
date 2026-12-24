@@ -119,8 +119,9 @@ const SEC_IMGS = {
   bag: { prime:['artvil-luggage-guide.jpg'], dmc:['artvil-luggage-guide.jpg'], lounge:['artvil-luggage-guide.jpg'], central:['artvil-luggage-guide.jpg'], terrace:['terrace-luggage-spot.jpg'] },
   transit: { prime:['prime-walk-1.jpg','prime-walk-2.jpg'], dmc:['artvil-walk-route.jpg'], lounge:['artvil-walk-route.jpg'], central:['artvil-walk-route.jpg'], park:['park-walk-1.jpg'], terrace:['terrace-walk-route.jpg','terrace-drive-guide.jpg'] },
   gate: { prime:['artvil-gate-code.jpg'], dmc:['artvil-gate-code.jpg'], lounge:['artvil-gate-code.jpg'], central:['artvil-gate-code.jpg'] },
-  car: { signature:['signature-parking.jpg'] },
-  heat: { prime:['prime-boiler.jpg','prime-boiler-guide.jpg'], dmc:['dmc-boiler.jpg','dmc-boiler-guide.jpg'], lounge:['lounge-boiler.jpg','rinnai-boiler-guide.jpg'], central:['central-boiler.jpg','central-boiler-guide.jpg'], signature:['signature-boiler.jpg','signature-boiler-guide.jpg'], park:['park-boiler.jpg','rinnai-boiler-guide.jpg'] },
+  car: { signature:['signature-parking.jpg'], terrace:['terrace-drive-guide.jpg'] },
+  heat: { prime:['prime-boiler.jpg'], dmc:['dmc-boiler.jpg','dmc-boiler-guide.jpg'], lounge:['lounge-boiler.jpg','rinnai-boiler-guide.jpg'], central:['central-boiler.jpg','central-boiler-guide.jpg'], signature:['signature-boiler.jpg','signature-boiler-guide.jpg'], park:['park-boiler.jpg','rinnai-boiler-guide.jpg'] },
+  wash: { prime:['common-towel-laundry-guide.jpg','prime-washer-guide.jpg'], dmc:['common-towel-laundry-guide.jpg'], lounge:['common-towel-laundry-guide.jpg'], central:['common-towel-laundry-guide.jpg','central-washer-guide.jpg'], signature:['common-towel-laundry-guide.jpg'], park:['common-towel-laundry-guide.jpg'], terrace:['common-towel-laundry-guide.jpg'] },
   bath: { signature:['signature-bath-guide.jpg'] },
   trash: { prime:['artvil-trash-guide.jpg'], dmc:['artvil-trash-guide.jpg'], lounge:['artvil-trash-guide.jpg'], central:['artvil-trash-guide.jpg'], signature:['signature-trash.jpg'], park:['park-trash-guide.jpg'], terrace:['terrace-trash-guide.jpg'] },
   rules: { park:['park-pest-guide.jpg'] },
@@ -136,6 +137,7 @@ const IMG_ALT = {
   gate:['건물 공동현관 안내','大樓入口說明','Building entrance','建物入口の案内'],
   car:['주차장 사진','停車場照片','Parking lot','駐車場の写真'],
   heat:['보일러 사용 안내','鍋爐使用說明','Boiler guide','ボイラー使用方法'],
+  wash:['세탁 안내','洗衣說明','Laundry guide','洗濯案内'],
   bath:['욕실 난방기 사용 안내','浴室暖風機使用指南','Bathroom heater guide','浴室ヒーターの使い方'],
   trash:['쓰레기 배출 안내','垃圾分類指南','Trash disposal guide','ゴミ出しの案内'],
   rules:['숙소 이용 안내','住宿使用須知','Guest information','宿のご案内'],
@@ -479,7 +481,7 @@ const way=id=>{part=id;document.querySelector('#i-airport .body').innerHTML=inne
 const show=id=>{if(['van','train','cab'].includes(id)&&document.getElementById('i-airport')){way(id);id='airport'}const d=document.getElementById('i-'+id);if(d){d.open=true;d.scrollIntoView();d.querySelector('summary').focus({preventScroll:true})}};
 function draw(){
  document.documentElement.lang=HTML[x];
- const bar=`<div class="w bar">${LOGO}<div class="lang" role="group" aria-label="Language">${LNAME.map((n,i)=>`<button data-l="${i}" aria-pressed="${i===x}">${n}</button>`).join('')}</div></div>`;
+ const bar=`<div class="w bar">${LOGO}<div class="lang" role="group" aria-label="Language">${[1,2,3,0].map(i=>`<button data-l="${i}" aria-pressed="${i===x}">${LNAME[i]}</button>`).join('')}</div></div>`;
  if(!stay){app.innerHTML=`<header class="top">${bar}</header><main class="w"><section><h2>${UI.pick[x]}</h2></section><div class="choose">${OPEN.map(k=>`<button data-s="${k}"><img src="${PHOTO[k]}" alt="">${STAYS[k].name}</button>`).join('')}</div></main>`;return}
  const s=STAYS[stay],cats=CATS.map(c=>[c,items(c)]).filter(c=>c[1].length),all=cats.flatMap(c=>c[1]);
  document.title=s.name+' · Guest Manual';
