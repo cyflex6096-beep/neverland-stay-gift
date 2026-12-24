@@ -525,14 +525,78 @@
     const THREADS_LINK = "https://claude.ai/artifact/RyKk6WaSJ2UUcrs81EY2xN";
 
     const ROOMS = [
-      { id: "park", label: "Neverland Park", tag: "#NeverlandPark", zhTag: "#上岩洞住宿 #DMC地铁站" },
-      { id: "terrace", label: "Neverland Terrace", tag: "#NeverlandTerrace", zhTag: "#麻浦住宿 #孔德站" },
-      { id: "prime", label: "Neverland Prime (601)", tag: "#NeverlandPrime", zhTag: "#上岩洞住宿 #DMC地铁站" },
-      { id: "central", label: "Neverland Central (402)", tag: "#NeverlandCentral", zhTag: "#上岩洞住宿 #DMC地铁站" },
-      { id: "lounge", label: "Neverland Lounge (401)", tag: "#NeverlandLounge", zhTag: "#上岩洞住宿 #DMC地铁站" },
-      { id: "dmc", label: "Neverland DMC (501)", tag: "#NeverlandDMC", zhTag: "#上岩洞住宿 #DMC地铁站" },
-      { id: "signature", label: "Neverland Signature", tag: "#NeverlandSignature", zhTag: "#上岩洞住宿 #DMC地铁站" },
-      { id: "jongno", label: "Neverland Jongno", tag: "#NeverlandJongno", zhTag: "#钟路住宿 #景福宫附近" }
+      {
+        id: "park", label: "Neverland Park",
+        tags: {
+          en: "#NeverlandStay #NeverlandPark #SeoulRooftopStay #HongdaeNearby #DMCStation #SeoulGroupStay",
+          zhTW: "#NeverlandStay #NeverlandPark #首爾露台民宿 #弘大附近住宿 #DMC站住宿 #首爾包棟",
+          zhCN: "#NeverlandPark #首尔露台民宿 #弘大附近住宿 #DMC地铁站 #首尔多人住宿",
+          ja: "#NeverlandStay #NeverlandPark #ソウルルーフトップ #弘大近く #DMC駅 #ソウル大人数宿"
+        }
+      },
+      {
+        id: "terrace", label: "Neverland Terrace",
+        tags: {
+          en: "#NeverlandStay #NeverlandTerrace #SeoulRooftopStay #HongdaeNearby #MapoStay #SeoulGroupStay",
+          zhTW: "#NeverlandStay #NeverlandTerrace #首爾露台民宿 #弘大附近住宿 #麻浦住宿 #首爾團體住宿",
+          zhCN: "#NeverlandTerrace #首尔露台民宿 #弘大附近住宿 #麻浦孔德住宿 #首尔多人住宿",
+          ja: "#NeverlandStay #NeverlandTerrace #ソウルルーフトップ #弘大近く #麻浦宿 #ソウル大人数宿"
+        }
+      },
+      {
+        id: "prime", label: "Neverland Prime (601)",
+        tags: {
+          en: "#NeverlandStay #NeverlandPrime #HongdaeNearby #HongdaeFamilyStay #DMCStation #SeoulGroupStay",
+          zhTW: "#NeverlandStay #NeverlandPrime #弘大附近住宿 #首爾親子住宿 #首爾團體住宿 #DMC站住宿",
+          zhCN: "#NeverlandPrime #弘大附近住宿 #首尔家庭住宿 #首尔多人住宿 #DMC地铁站",
+          ja: "#NeverlandStay #NeverlandPrime #弘大近く #ソウル大人数宿 #ソウル家族旅行 #DMC駅"
+        }
+      },
+      {
+        id: "central", label: "Neverland Central (402)",
+        tags: {
+          en: "#NeverlandStay #NeverlandCentral #HongdaeNearby #HongdaeFamilyStay #DMCStation #SeoulFamilyStay",
+          zhTW: "#NeverlandStay #NeverlandCentral #弘大附近住宿 #首爾親子住宿 #首爾團體住宿 #DMC站住宿",
+          zhCN: "#NeverlandCentral #弘大附近住宿 #首尔家庭住宿 #首尔多人住宿 #DMC地铁站",
+          ja: "#NeverlandStay #NeverlandCentral #弘大近く #ソウル大人数宿 #ソウル家族旅行 #DMC駅"
+        }
+      },
+      {
+        id: "lounge", label: "Neverland Lounge (401)",
+        tags: {
+          en: "#NeverlandStay #NeverlandLounge #HongdaeNearby #HongdaeGroupStay #DMCStation #SeoulGroupStay",
+          zhTW: "#NeverlandStay #NeverlandLounge #弘大附近住宿 #首爾親子住宿 #首爾團體住宿 #DMC站住宿",
+          zhCN: "#NeverlandLounge #弘大附近住宿 #首尔家庭住宿 #首尔多人住宿 #DMC地铁站",
+          ja: "#NeverlandStay #NeverlandLounge #弘大近く #ソウル大人数宿 #ソウル家族旅行 #DMC駅"
+        }
+      },
+      {
+        id: "dmc", label: "Neverland DMC (501)",
+        tags: {
+          en: "#NeverlandStay #NeverlandDMC #HongdaeNearby #HongdaeGroupStay #DMCStation #SeoulGroupStay",
+          zhTW: "#NeverlandStay #NeverlandDMC #弘大附近住宿 #首爾親子住宿 #首爾團體住宿 #DMC站住宿",
+          zhCN: "#NeverlandDMC #弘大附近住宿 #首尔家庭住宿 #首尔多人住宿 #DMC地铁站",
+          ja: "#NeverlandStay #NeverlandDMC #弘大近く #ソウル大人数宿 #ソウル家族旅行 #DMC駅"
+        }
+      },
+      {
+        id: "signature", label: "Neverland Signature",
+        tags: {
+          en: "#NeverlandStay #NeverlandSignature #HongdaeNearby #HongdaeFamilyStay #DMCStation #SeoulGroupStay",
+          zhTW: "#NeverlandStay #NeverlandSignature #弘大附近住宿 #首爾親子住宿 #首爾團體住宿 #DMC站住宿",
+          zhCN: "#NeverlandSignature #弘大附近住宿 #首尔家庭住宿 #首尔多人住宿 #DMC地铁站",
+          ja: "#NeverlandStay #NeverlandSignature #弘大近く #ソウル大人数宿 #ソウル家族旅行 #DMC駅"
+        }
+      },
+      {
+        id: "jongno", label: "Neverland Jongno",
+        tags: {
+          en: "#NeverlandStay #NeverlandJongno #GyeongbokgungStay #JongnoStay #SeoulFamilyStay #SeoulGroupStay",
+          zhTW: "#NeverlandStay #NeverlandJongno #景福宮住宿 #鐘路住宿 #首爾家庭住宿 #首爾團體住宿",
+          zhCN: "#NeverlandJongno #景福宫附近住宿 #钟路住宿 #首尔家庭住宿 #首尔多人住宿",
+          ja: "#NeverlandStay #NeverlandJongno #景福宮近く #鐘路宿 #ソウル家族旅行 #ソウル大人数宿"
+        }
+      }
     ];
 
     const COPY = {
@@ -542,8 +606,8 @@
         roomLabel: "Your stay",
         igKicker: "Step 1 · Global guests",
         igDesc: "Copy the starter text below, then post on Instagram or Threads with your photos.",
-        igCaption: (room, tag) =>
-          `Stayed at ${room} by @neverlandstay.kr during our Seoul trip.\nSpacious, clean, and comfortable for our group!\n#NeverlandStay #SeoulStay #SeoulTrip ${tag}`,
+        igCaption: (room, tags) =>
+          `Stayed at ${room} by @neverlandstay.kr during our Seoul trip.\nSpacious, clean, and comfortable for our group!\n${tags.en}`,
         igCopy: "Copy caption",
         igOpen: "Open Instagram",
         threadsLabel: "Threads · 8-stay link",
@@ -552,8 +616,8 @@
         xhsKicker: "Step 1 · 小红书 (Xiaohongshu)",
         xhsTitle: "小红书 Xiaohongshu",
         xhsDesc: "Copy the note starter with our Trip.com search name (no external links inside the post).",
-        xhsCaption: (room, zhTag) =>
-          `这次首尔行住在 ${room}，空间宽敞干净，很适合朋友或家人一起入住。\nTrip.com 搜: Seoul Neverland（携程搜索「Seoul Neverland」就能找到）\n${zhTag} #首尔民宿 #首尔住宿 #首尔旅行`,
+        xhsCaption: (room, tags) =>
+          `这次首尔行住在 ${room}，空间宽敞干净，很适合朋友或家人一起入住。\nTrip.com 搜: Seoul Neverland（携程搜索「Seoul Neverland」就能找到）\n${tags.zhCN}`,
         xhsCopy: "Copy note",
         xhsOpen: "Open 小红书",
         submitKicker: "Step 2 · Receive your gift",
@@ -581,8 +645,8 @@
         roomLabel: "入住房型",
         igKicker: "步驟 1 · 台灣・香港・海外旅人",
         igDesc: "一鍵複製下方文案與標籤，貼到 Instagram 或 Threads 搭配照片發布即可。",
-        igCaption: (room, tag) =>
-          `這次首爾旅行入住 @neverlandstay.kr 的 ${room}，空間寬敞又乾淨，大家住得很舒服！\n#NeverlandStay #首爾住宿 #首爾包棟 #韓國旅行 ${tag}`,
+        igCaption: (room, tags) =>
+          `這次首爾旅行入住 @neverlandstay.kr 的 ${room}，空間寬敞又乾淨，大家住得很舒服！\n${tags.zhTW}`,
         igCopy: "複製文案與標籤",
         igOpen: "前往 Instagram",
         threadsLabel: "Threads · 8 間住宿總覽連結",
@@ -591,8 +655,8 @@
         xhsKicker: "步驟 1 · 小紅書",
         xhsTitle: "小紅書 Xiaohongshu",
         xhsDesc: "複製下方內文（內含 Trip.com 搜尋名稱，請勿放入外部連結）。",
-        xhsCaption: (room, zhTag) =>
-          `這次首爾行住在 ${room}，空間寬敞乾淨，很適合朋友或家人一起入住。\nTrip.com 搜: Seoul Neverland（攜程搜尋「Seoul Neverland」就能找到）\n${zhTag} #首爾民宿 #首爾住宿 #首爾旅行`,
+        xhsCaption: (room, tags) =>
+          `這次首爾行住在 ${room}，空間寬敞乾淨，很適合朋友或家人一起入住。\nTrip.com 搜: Seoul Neverland（攜程搜尋「Seoul Neverland」就能找到）\n${tags.zhCN}`,
         xhsCopy: "複製內文",
         xhsOpen: "開啟小紅書",
         submitKicker: "步驟 2 · 領取禮券",
@@ -620,8 +684,8 @@
         roomLabel: "入住房型",
         igKicker: "步骤 1 · Instagram / Threads",
         igDesc: "一键复制下方文案与标签，发布时附上房间照片即可。",
-        igCaption: (room, tag) =>
-          `这次首尔旅行入住 @neverlandstay.kr 的 ${room}，空间宽敞干净，住得很舒心！\n#NeverlandStay #首尔住宿 #首尔旅行 ${tag}`,
+        igCaption: (room, tags) =>
+          `这次首尔旅行入住 @neverlandstay.kr 的 ${room}，空间宽敞干净，住得很舒心！\n${tags.zhCN}`,
         igCopy: "复制文案",
         igOpen: "打开 Instagram",
         threadsLabel: "Threads · 8 家住宿总览链接",
@@ -630,8 +694,8 @@
         xhsKicker: "步骤 1 · 小红书推荐",
         xhsTitle: "小红书 Xiaohongshu",
         xhsDesc: "一键复制下方笔记模板（已包含 Trip.com / 携程搜索名，请勿添加外部网址）。",
-        xhsCaption: (room, zhTag) =>
-          `这次首尔行住在 ${room}，空间宽敞干净，很适合朋友或家人一起入住。\nTrip.com 搜: Seoul Neverland（携程搜索「Seoul Neverland」就能找到）\n${zhTag} #首尔民宿 #首尔住宿 #首尔旅行 #韩国自由行`,
+        xhsCaption: (room, tags) =>
+          `这次首尔行住在 ${room}，空间宽敞干净，很适合朋友或家人一起入住。\nTrip.com 搜: Seoul Neverland（携程搜索「Seoul Neverland」就能找到）\n${tags.zhCN}`,
         xhsCopy: "复制笔记模板",
         xhsOpen: "打开小红书",
         submitKicker: "步骤 2 · 领取礼券",
@@ -659,8 +723,8 @@
         roomLabel: "ご宿泊のお部屋",
         igKicker: "ステップ 1 · Instagram / Threads",
         igDesc: "下の文章とハッシュタグをコピーして、お写真と一緒に投稿してください。",
-        igCaption: (room, tag) =>
-          `ソウル旅行で @neverlandstay.kr の ${room} に滞在しました。広くて清潔でとても快適でした！\n#NeverlandStay #ソウル宿泊 #韓国旅行 #ソウル旅行 ${tag}`,
+        igCaption: (room, tags) =>
+          `ソウル旅行で @neverlandstay.kr の ${room} に滞在しました。広くて清潔でとても快適でした！\n${tags.ja}`,
         igCopy: "文章をコピー",
         igOpen: "Instagramを開く",
         threadsLabel: "Threads · 8施設まとめリンク",
@@ -669,8 +733,8 @@
         xhsKicker: "ステップ 1 · 小紅書（RED）",
         xhsTitle: "小紅書 Xiaohongshu",
         xhsDesc: "Trip.com検索名入りの本文をコピーできます（外部URLは入れないでください）。",
-        xhsCaption: (room, zhTag) =>
-          `这次首尔行住在 ${room}，空间宽敞干净，很适合朋友或家人一起入住。\nTrip.com 搜: Seoul Neverland（携程搜索「Seoul Neverland」就能找到）\n${zhTag} #首尔民宿 #首尔住宿 #首尔旅行`,
+        xhsCaption: (room, tags) =>
+          `这次首尔行住在 ${room}，空间宽敞干净，很适合朋友或家人一起入住。\nTrip.com 搜: Seoul Neverland（携程搜索「Seoul Neverland」就能找到）\n${tags.zhCN}`,
         xhsCopy: "本文をコピー",
         xhsOpen: "小紅書を開く",
         submitKicker: "ステップ 2 · ギフト受取",
@@ -753,7 +817,7 @@
 
       document.getElementById("igKicker").textContent = t.igKicker;
       document.getElementById("igDesc").textContent = t.igDesc;
-      const igText = t.igCaption(room.label, room.tag);
+      const igText = t.igCaption(room.label, room.tags);
       document.getElementById("igSnippet").textContent = igText;
       const igCopyBtn = document.getElementById("igCopyBtn");
       igCopyBtn.textContent = t.igCopy;
@@ -769,7 +833,7 @@
       document.getElementById("xhsKicker").textContent = t.xhsKicker;
       document.getElementById("xhsTitle").textContent = t.xhsTitle;
       document.getElementById("xhsDesc").textContent = t.xhsDesc;
-      const xhsText = t.xhsCaption(room.label, room.zhTag);
+      const xhsText = t.xhsCaption(room.label, room.tags);
       document.getElementById("xhsSnippet").textContent = xhsText;
       const xhsCopyBtn = document.getElementById("xhsCopyBtn");
       xhsCopyBtn.textContent = t.xhsCopy;
