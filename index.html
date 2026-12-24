@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#22142B" />
   <title>Neverland Stay · Guest Gift</title>
   <style>
     :root {
@@ -17,6 +18,10 @@
       --accent-soft: #EBF0EA;
       --radius: 16px;
       --radius-sm: 12px;
+      --brand-plum: #22142B;
+      --brand-gold: #E6BE76;
+      --brand-cream: #F8F1E0;
+      --brand-soft-gold: #E0C694;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -33,66 +38,108 @@
       }
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--ink);
       font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "PingFang SC", "Hiragino Sans", sans-serif;
       line-height: 1.55;
-      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    img, svg, video, canvas { max-width: 100%; }
+    pre, code, input, select, textarea, button { max-width: 100%; min-width: 0; }
+
+    /* Official brand header (operations/brand/brand-guide.md) */
+    .brand-header {
+      width: 100%;
+      background: var(--brand-plum);
+      border-bottom: 4px solid var(--brand-gold);
+    }
+
+    .brand-header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      display: block;
+      flex: 0 0 auto;
+      width: 52px;
+      height: 52px;
+      max-width: 52px;
+    }
+
+    .brand-text { min-width: 0; flex: 1 1 auto; }
+
+    .brand-title {
+      font-family: "Bodoni Moda", Hahmlet, Georgia, serif;
+      font-size: clamp(18px, 5.2vw, 22px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+      color: var(--brand-cream);
+    }
+
+    .brand-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+      color: var(--brand-soft-gold);
+      overflow-wrap: anywhere;
     }
 
     .wrap {
+      width: 100%;
       max-width: 720px;
       margin: 0 auto;
-      padding: 20px 18px calc(36px + env(safe-area-inset-bottom));
-    }
-
-    /* Header */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-family: "Bodoni Moda", Hahmlet, Georgia, serif;
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      color: var(--ink);
+      padding: 16px 18px calc(36px + env(safe-area-inset-bottom));
     }
 
     .lang-tabs {
-      display: inline-flex;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: 100%;
+      max-width: 100%;
       background: var(--surface-soft);
       border: 1px solid var(--line);
       border-radius: 999px;
       padding: 3px;
       gap: 2px;
+      margin-bottom: 16px;
       min-width: 0;
-      overflow-x: auto;
     }
 
     .lang-btn {
       appearance: none;
+      width: 100%;
+      min-width: 0;
       border: 0;
       background: transparent;
       color: var(--ink-muted);
       font: inherit;
       font-size: 13px;
       font-weight: 600;
-      padding: 8px 12px;
-      min-height: 36px;
+      padding: 8px 4px;
+      min-height: 44px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: background 0.16s ease, color 0.16s ease, transform 0.1s ease;
     }
 
@@ -166,14 +213,15 @@
     /* Section steps */
     .grid-two {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
       margin-bottom: 14px;
+      min-width: 0;
     }
 
     @media (min-width: 640px) {
       .grid-two {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       }
     }
 
@@ -183,6 +231,8 @@
       border-radius: var(--radius);
       padding: 20px;
       min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .step-kicker {
@@ -215,52 +265,74 @@
       color: var(--ink);
       white-space: pre-wrap;
       word-break: break-word;
+      overflow-wrap: anywhere;
+      min-width: 0;
+      max-width: 100%;
       margin-bottom: 14px;
     }
 
     .link-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 8px;
+      display: block;
+      min-width: 0;
+      max-width: 100%;
       margin: -4px 0 14px;
       font-size: 12.5px;
       color: var(--ink-muted);
     }
 
+    .link-row > span {
+      display: block;
+      margin-bottom: 6px;
+    }
+
     .link-url {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
       font-size: 11.5px;
+      line-height: 1.5;
       color: var(--ink);
       background: var(--surface-soft);
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 4px 8px;
+      padding: 6px 8px;
       word-break: break-all;
+      overflow-wrap: anywhere;
+      white-space: normal;
     }
 
     .actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      flex-wrap: wrap;
+      width: 100%;
+      min-width: 0;
     }
 
     .btn {
       appearance: none;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
       gap: 6px;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
       border-radius: var(--radius-sm);
-      padding: 12px 16px;
-      min-height: 46px;
+      padding: 10px 8px;
+      min-height: 48px;
       font: inherit;
       font-size: 14px;
       font-weight: 600;
+      line-height: 1.25;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      flex: 1 1 130px;
+      white-space: normal;
+      overflow-wrap: anywhere;
       transition: transform 0.1s ease, background 0.16s ease, border-color 0.16s ease;
     }
 
@@ -290,6 +362,7 @@
 
     .email-pill {
       display: inline-block;
+      max-width: 100%;
       background: var(--surface-soft);
       border: 1px solid var(--line);
       border-radius: 10px;
@@ -299,6 +372,7 @@
       color: var(--ink);
       margin: 4px 0 14px;
       word-break: break-all;
+      overflow-wrap: anywhere;
     }
 
     /* Terms */
@@ -339,36 +413,51 @@
       left: 50%;
       bottom: calc(20px + env(safe-area-inset-bottom));
       transform: translateX(-50%) translateY(16px);
+      max-width: calc(100vw - 32px);
       background: var(--ink);
       color: var(--bg);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13.5px;
       font-weight: 600;
+      text-align: center;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.18s ease, transform 0.18s ease;
       z-index: 20;
-      white-space: nowrap;
     }
 
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    @media (max-width: 380px) {
+      .wrap { padding-left: 14px; padding-right: 14px; }
+      .brand-header-inner { padding-left: 14px; padding-right: 14px; gap: 12px; }
+      .card { padding: 16px; }
+      .btn { font-size: 13px; padding: 10px 6px; }
+    }
   </style>
 </head>
 <body>
+  <header class="brand-header">
+    <div class="brand-header-inner">
+      <img class="brand-logo" src="logo.png" alt="Neverland Stay" width="52" height="52" />
+      <div class="brand-text">
+        <div class="brand-title">NEVERLAND STAY</div>
+        <div class="brand-sub">8 Homes in Seoul · Sangam · Mapo · Jongno</div>
+      </div>
+    </div>
+  </header>
+
   <main class="wrap">
-    <header class="topbar">
-      <div class="brand">Neverland Stay</div>
-      <nav class="lang-tabs" role="tablist" aria-label="Language">
-        <button class="lang-btn" role="tab" data-lang="en" aria-selected="true">EN</button>
-        <button class="lang-btn" role="tab" data-lang="zh-TW" aria-selected="false">繁體</button>
-        <button class="lang-btn" role="tab" data-lang="zh-CN" aria-selected="false">简体</button>
-        <button class="lang-btn" role="tab" data-lang="ja" aria-selected="false">日本語</button>
-      </nav>
-    </header>
+    <nav class="lang-tabs" role="tablist" aria-label="Language">
+      <button class="lang-btn" role="tab" data-lang="en" aria-selected="true">EN</button>
+      <button class="lang-btn" role="tab" data-lang="zh-TW" aria-selected="false">繁體</button>
+      <button class="lang-btn" role="tab" data-lang="zh-CN" aria-selected="false">简体</button>
+      <button class="lang-btn" role="tab" data-lang="ja" aria-selected="false">日本語</button>
+    </nav>
 
     <section class="hero">
       <h1 id="heroTitle"></h1>
@@ -393,6 +482,7 @@
           <button class="btn btn-primary" id="igCopyBtn" type="button"></button>
           <button class="btn btn-secondary" id="threadsCopyBtn" type="button"></button>
           <a class="btn btn-secondary" id="igOpenLink" href="https://www.instagram.com/neverlandstay.kr/" target="_blank" rel="noopener"></a>
+          <a class="btn btn-secondary" id="threadsOpenLink" href="https://www.threads.net/" target="_blank" rel="noopener"></a>
         </div>
       </article>
 
@@ -457,7 +547,8 @@
         igCopy: "Copy caption",
         igOpen: "Open Instagram",
         threadsLabel: "Threads · 8-stay link",
-        threadsCopy: "Copy Threads link",
+        threadsCopy: "Copy 8-stay link",
+        threadsOpen: "Open Threads",
         xhsKicker: "Step 1 · 小红书 (Xiaohongshu)",
         xhsTitle: "小红书 Xiaohongshu",
         xhsDesc: "Copy the note starter with our Trip.com search name (no external links inside the post).",
@@ -495,7 +586,8 @@
         igCopy: "複製文案與標籤",
         igOpen: "前往 Instagram",
         threadsLabel: "Threads · 8 間住宿總覽連結",
-        threadsCopy: "複製 Threads 連結",
+        threadsCopy: "複製 8 間住宿連結",
+        threadsOpen: "前往 Threads",
         xhsKicker: "步驟 1 · 小紅書",
         xhsTitle: "小紅書 Xiaohongshu",
         xhsDesc: "複製下方內文（內含 Trip.com 搜尋名稱，請勿放入外部連結）。",
@@ -533,7 +625,8 @@
         igCopy: "复制文案",
         igOpen: "打开 Instagram",
         threadsLabel: "Threads · 8 家住宿总览链接",
-        threadsCopy: "复制 Threads 链接",
+        threadsCopy: "复制 8 家住宿链接",
+        threadsOpen: "打开 Threads",
         xhsKicker: "步骤 1 · 小红书推荐",
         xhsTitle: "小红书 Xiaohongshu",
         xhsDesc: "一键复制下方笔记模板（已包含 Trip.com / 携程搜索名，请勿添加外部网址）。",
@@ -571,7 +664,8 @@
         igCopy: "文章をコピー",
         igOpen: "Instagramを開く",
         threadsLabel: "Threads · 8施設まとめリンク",
-        threadsCopy: "Threadsリンクをコピー",
+        threadsCopy: "8つの宿リンクをコピー",
+        threadsOpen: "Threadsを開く",
         xhsKicker: "ステップ 1 · 小紅書（RED）",
         xhsTitle: "小紅書 Xiaohongshu",
         xhsDesc: "Trip.com検索名入りの本文をコピーできます（外部URLは入れないでください）。",
@@ -670,6 +764,7 @@
       const threadsCopyBtn = document.getElementById("threadsCopyBtn");
       threadsCopyBtn.textContent = t.threadsCopy;
       threadsCopyBtn.onclick = () => copyText(THREADS_LINK, threadsCopyBtn);
+      document.getElementById("threadsOpenLink").textContent = t.threadsOpen;
 
       document.getElementById("xhsKicker").textContent = t.xhsKicker;
       document.getElementById("xhsTitle").textContent = t.xhsTitle;
