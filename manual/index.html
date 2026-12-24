@@ -77,10 +77,25 @@ h3{font-size:15px;font-weight:600;color:#7c500d;background:#fbf7fd;border-bottom
 .copy-btn{display:block;width:100%;min-height:50px;border:0;border-radius:8px;background:var(--gold);color:var(--plum);font-weight:700;font-size:16px;padding:8px 12px;cursor:pointer}
 .copy-btn.sub{background:#fff;color:var(--plum);border:1px solid var(--plum)}
 .copy-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fp-wrap{padding-block:22px 0}
+.fp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 14px 30px -24px rgba(33,21,44,.55)}
+.fp-card{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:zoom-in}
+.fp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 10px}
+.fp-title{display:flex;align-items:center;gap:8px;font-size:18px;line-height:1.25;font-weight:700;color:var(--plum)}
+.fp-title svg{width:20px;height:20px;flex:none;fill:none;stroke:#8a5a12;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fp-more{flex:none;font-size:13px;line-height:1.2;font-weight:600;color:#7c500d;background:var(--cream);border:1px solid #ecd6b0;border-radius:999px;padding:5px 10px}
+.fp-frame{display:block;overflow:hidden;border-radius:12px;border:1px solid rgba(33,21,44,.12);background:#fff}
+.fp-frame img{display:block;width:100%;height:auto}
+.fp-cap{display:block;margin:10px 2px 2px;font-size:14px;line-height:1.5;color:var(--soft)}
+.fp-modal{position:fixed;inset:0;z-index:30;background:rgba(33,21,44,.94);display:flex;align-items:center;justify-content:center;padding:16px}
+.fp-modal[hidden]{display:none}
+.fp-modal img{display:block;max-width:100%;max-height:calc(100dvh - 84px);width:auto;height:auto;border-radius:12px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.fp-close{position:absolute;top:12px;right:12px;width:46px;height:46px;border:1px solid rgba(255,196,107,.55);border-radius:50%;background:var(--plum);color:var(--gold);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<div class="fp-modal" id="fp-modal" role="dialog" aria-modal="true" aria-label="배치도" hidden><button class="fp-close" type="button" data-fp-close aria-label="닫기">✕</button><img id="fp-img" alt=""></div>
 <script>
 const DRAFT = false;   // 손님에게 공개할 때 false
 const EIGHT = 'https://claude.ai/artifact/RyKk6WaSJ2UUcrs81EY2xN';   // 8곳 소개 페이지
@@ -128,6 +143,16 @@ const IMG_ALT = {
   wifi:['와이파이 정보','Wi-Fi 資訊','Wi-Fi information','Wi-Fi 情報'],
   food:['주변 맛집 안내','周邊美食指南','Local food guide','周辺グルメ案内'],
   delivery:['배달 앱 안내 (QR)','外送 APP 說明','Delivery app guide (QR)','デリバリーアプリ案内（QR）']
+};
+// ===== 배치도(공간 구성): 숙소 → 이미지 파일 · 제목 · 짧은 설명 (ko / tw / en / ja) =====
+const FLOORPLAN = {
+  prime:{img:'prime-floorplan.jpg',t:['배치도','空間配置圖','Floor plan','間取り図'],c:['room1·room2·room3와 욕실 2개의 구조예요. 눌러서 크게 볼 수 있어요.','room1、room2、room3 與兩間浴室的配置。點擊可放大查看。','room1, room2, room3 and two bathrooms. Tap to view larger.','room1・room2・room3とバスルーム2つの構成です。タップで拡大できます。']},
+  dmc:{img:'dmc-floorplan.jpg',t:['배치도','空間配置圖','Floor plan','間取り図'],c:['room1·room2·room3와 욕실 구조예요. 눌러서 크게 볼 수 있어요.','room1、room2、room3 與浴室的配置。點擊可放大查看。','room1, room2, room3 and the bathroom. Tap to view larger.','room1・room2・room3とバスルームの構成です。タップで拡大できます。']},
+  lounge:{img:'lounge-floorplan.jpg',t:['배치도','空間配置圖','Floor plan','間取り図'],c:['room1·room2·room3와 욕실 구조예요. 눌러서 크게 볼 수 있어요.','room1、room2、room3 與浴室的配置。點擊可放大查看。','room1, room2, room3 and the bathroom. Tap to view larger.','room1・room2・room3とバスルームの構成です。タップで拡大できます。']},
+  central:{img:'central-floorplan.jpg',t:['배치도','空間配置圖','Floor plan','間取り図'],c:['room1·room2·room3와 욕실 구조예요. 눌러서 크게 볼 수 있어요.','room1、room2、room3 與浴室的配置。點擊可放大查看。','room1, room2, room3 and the bathroom. Tap to view larger.','room1・room2・room3とバスルームの構成です。タップで拡大できます。']},
+  signature:{img:'signature-floorplan.jpg',t:['배치도','空間配置圖','Floor plan','間取り図'],c:['room1·room2·room3와 세탁실·분리수거함 위치가 보여요. 눌러서 크게 볼 수 있어요.','room1、room2、room3 與洗衣間、垃圾回收桶的位置。點擊可放大查看。','room1, room2, room3, plus the laundry room and recycling bins. Tap to view larger.','room1・room2・room3、ランドリールーム・ゴミ分別場所の位置がわかります。タップで拡大できます。']},
+  park:{img:'park-floorplan-2f.jpg',t:['2층 배치도','2樓空間配置圖','2nd floor plan','2階間取り図'],c:['2층 room1·room2와 욕실 2개의 구조예요. 눌러서 크게 볼 수 있어요.','2樓 room1、room2 與兩間浴室的配置。點擊可放大查看。','room1, room2 and two bathrooms on the 2nd floor. Tap to view larger.','2階のroom1・room2とバスルーム2つの構成です。タップで拡大できます。']},
+  terrace:{img:'terrace-floorplan.jpg',t:['배치도','空間配置圖','Floor plan','間取り図'],c:['2층 room1·room2·room3와 3층 루프탑·라운지 구조예요. 눌러서 크게 볼 수 있어요.','2樓 room1、room2、room3 與 3樓屋頂露台、休息室的配置。點擊可放大查看。','room1–3 on the 2nd floor, plus the rooftop and lounge on the 3rd. Tap to view larger.','2階のroom1〜room3と3階のルーフトップ・ラウンジの構成です。タップで拡大できます。']}
 };
 // ===== 와이파이 1탭 복사: 숙소별 SSID / 비밀번호 =====
 const WIFI = {
@@ -403,7 +428,8 @@ const UI={
  e1:['다음엔 어느 집에서 만날까요?','下次想住哪一間？','Which home next time?','次はどの家で会いましょうか？'],
  e2:['네버랜드는 서울에 여덟 집이 있어요. 분위기가 모두 달라요.','Neverland 在首爾有八間住宿，每一間氛圍都不同。','Neverland has eight homes in Seoul, each with its own mood.','ネバーランドはソウルに8軒。それぞれ雰囲気が違います。'],
  e3:['네버랜드의 여덟 집 보기','看看 Neverland 的八間住宿','See all eight homes','8軒の宿を見る'],
- pick:['머무시는 숙소를 골라 주세요','請選擇您入住的住宿','Choose your home','ご滞在の宿をお選びください']};
+ pick:['머무시는 숙소를 골라 주세요','請選擇您入住的住宿','Choose your home','ご滞在の宿をお選びください'],
+ zoom:['크게 보기','放大查看','View larger','拡大'],close:['닫기','關閉','Close','閉じる']};
 const LANG=['ko','tw','en','ja'],LNAME=['한국어','繁中','EN','日本語'],HTML=['ko','zh-Hant','en','ja'];
 const LOGO='<div class="logo"><svg viewBox="200 172 680 620" aria-hidden="true"><path d="M540 182Q547.04 218.96 584 226Q547.04 233.04 540 270Q532.96 233.04 496 226Q532.96 218.96 540 182z" fill="#ffc46b"/><path d="M212 452C360 440 470 392 540 306C610 392 720 440 868 452C874 466 868 480 854 481C716 476 612 440 540 372C468 440 364 476 226 481C212 480 206 466 212 452Z" fill="#fff4e2"/><path fill="#fff4e2" d="M372 520h34v262h-34zM674 520h34v262h-34z"/><path d="M372 520h46L708 782h-46z" fill="#ffc46b"/></svg><span>NEVERLAND<small>STAY</small></span></div>';
 </script>
@@ -444,6 +470,8 @@ const copy=async b=>{const v={msg:note,reg,addr,way:()=>ROUTE[stay].driver,real:
  try{await navigator.clipboard.writeText(v);ok=true}catch(e){const a=document.createElement('textarea');a.value=v;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(a);a.select();a.setSelectionRange(0,v.length);try{ok=document.execCommand('copy')}catch(e){}a.remove();b.focus({preventScroll:true})}
  const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=UI[ok?'done':'fail'][x];clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=o,2500)};
 const imgs=id=>((SEC_IMGS[id]&&SEC_IMGS[id][stay])||[]).map(n=>`<img class="gimg" src="assets/${n}" alt="${IMG_ALT[id][x]}" loading="lazy">`).join('');
+const FP_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg>';
+const fp=()=>{const f=FLOORPLAN[stay];if(!f)return '';const t=f.t[x],alt=STAYS[stay].name+' '+t;return `<div class="w fp-wrap"><section class="fp" aria-label="${t}"><button class="fp-card" type="button" data-fp="1" aria-label="${alt} · ${UI.zoom[x]}"><span class="fp-top"><span class="fp-title">${FP_ICON}${t}</span><span class="fp-more">${UI.zoom[x]}</span></span><span class="fp-frame"><img src="assets/${f.img}" alt="${alt}" loading="eager" decoding="async"></span><span class="fp-cap">${f.c[x]}</span></button></section></div>`};
 const wifiBtns=()=>WIFI[stay]?`<div class="copy-row"><button class="copy-btn" data-k="wifi" aria-live="polite">${UI.cpw[x]}</button><button class="copy-btn sub" data-k="ssid" aria-live="polite">${UI.cpssid[x]}</button></div>`:'';
 const inner=i=>{if(!i[4])return (i[0]==='car'?extra('car')+get('car'):get(i[0])+extra(i[0]))+(i[0]==='wifi'?wifiBtns():'')+imgs(i[0])+todo(i);const l=i[4].filter(p=>DRAFT||get(p[0])),p=l.find(q=>q[0]===part)||l[0];const b=get(p[0]),c=p[0]==='van'?b.lastIndexOf('<p class="note">'):-1,note=c>0&&b.endsWith('</p>')?b.slice(c):'',main=note?b.slice(0,c):b;
  return `<div class="ways">${l.map(q=>`<button data-p="${q[0]}" aria-pressed="${q===p}">${q[1][x]}</button>`).join('')}</div><p><b>${p[2][x]}</b></p>${main}${extra(p[0])}${note}${DRAFT&&(!get(p[0])||p[0]==='van')?`<div class="todo"><b>채울 내용</b>${p[3]}</div>`:''}`};
@@ -456,7 +484,7 @@ function draw(){
  const s=STAYS[stay],cats=CATS.map(c=>[c,items(c)]).filter(c=>c[1].length),all=cats.flatMap(c=>c[1]);
  document.title=s.name+' · Guest Manual';
  app.innerHTML=(DRAFT?`<div class="draft"><div class="w"><label for="sel">초안 · 숙소 바꾸기</label><select id="sel">${OPEN.map(k=>`<option value="${k}"${k===stay?' selected':''}>${STAYS[k].ko}</option>`).join('')}</select></div></div>`:'')+
- `<header class="top">${bar}<img class="photo" src="${PHOTO[stay]}" alt="${s.name}"><div class="w hello"><h1>${s.name}</h1><p class="at">${s.at[x]} · ${s.up[x]}</p><p>${UI.hi[x]}</p></div></header>
+ `<header class="top">${bar}<img class="photo" src="${PHOTO[stay]}" alt="${s.name}"><div class="w hello"><h1>${s.name}</h1><p class="at">${s.at[x]} · ${s.up[x]}</p><p>${UI.hi[x]}</p></div></header>${fp()}
  <div class="w quick">${QUICK.map(q=>all.find(i=>i[0]===q)).filter(Boolean).map(i=>`<button data-i="${i[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[i[0]]}"/></svg>${i[1][x]}</button>`).join('')}</div>
  <nav><div class="w">${cats.map(([c])=>`<button data-c="${c[0]}">${c[1][x]}</button>`).join('')}</div></nav>
  <main class="w">${cats.map(([c,l])=>`<section id="c-${c[0]}"><h2>${c[1][x]}</h2><div class="list">${l.map((i,n)=>i[0]==='#'?`${n?'</div><div class="list">':''}<h3>${i[1][x]}</h3>`:`<details id="i-${i[0]}"><summary>${i[1][x]}</summary><div class="body">${inner(i)}</div></details>`).join('')}</div></section>`).join('')}
@@ -471,11 +499,18 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  else if(d.k)copy(b);
  else if(d.p){way(d.p);document.querySelector(`[data-p="${d.p}"]`).focus({preventScroll:true})}
  else if(d.i)show(d.i);
- else if(d.c)document.getElementById('c-'+d.c).scrollIntoView()});
+ else if(d.c)document.getElementById('c-'+d.c).scrollIntoView();
+ else if(d.fp)openFp()});
 app.addEventListener('click',e=>{const a=e.target.closest('#i-airport a.go');if(!a||!addr())return;const v=note(),t=document.createElement('textarea');
  t.value=v;t.readOnly=true;t.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(t);t.select();t.setSelectionRange(0,v.length);let ok=false;try{ok=document.execCommand('copy')}catch(x){}t.remove();
  try{navigator.clipboard.writeText(v).catch(()=>{})}catch(x){}
  if(ok){const o=a.dataset.o||(a.dataset.o=a.textContent);a.textContent=UI.done[x];clearTimeout(a.t);a.t=setTimeout(()=>a.textContent=o,4000)}});
+const fpModal=document.getElementById('fp-modal'),fpImg=document.getElementById('fp-img'),fpClose=document.querySelector('.fp-close');
+let fpBack=null;
+function openFp(){const f=FLOORPLAN[stay];if(!f||!fpModal)return;const t=f.t[x];fpImg.setAttribute('src','assets/'+f.img);fpImg.setAttribute('alt',STAYS[stay].name+' '+t);fpModal.setAttribute('aria-label',t);if(fpClose)fpClose.setAttribute('aria-label',UI.close[x]);fpBack=document.activeElement;fpModal.hidden=false;document.body.style.overflow='hidden';if(fpClose)fpClose.focus({preventScroll:true})}
+function closeFp(){if(!fpModal||fpModal.hidden)return;fpModal.hidden=true;fpImg.removeAttribute('src');document.body.style.overflow='';if(fpBack&&fpBack.focus)fpBack.focus({preventScroll:true})}
+if(fpModal)fpModal.addEventListener('click',e=>{if(e.target===fpModal||e.target.closest('.fp-close'))closeFp()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&fpModal&&!fpModal.hidden)closeFp()});
 app.addEventListener('change',e=>{if(e.target.id==='sel'){stay=e.target.value;draw();scrollTo(0,0);document.getElementById('sel').focus()}});
 addEventListener('scroll',mark,{passive:true});
 const start=()=>{read();draw();if(want)show(want)};addEventListener('hashchange',start);start();
