@@ -120,7 +120,7 @@ const SEC_IMGS = {
   transit: { prime:['prime-walk-1.jpg','prime-walk-2.jpg'], dmc:['artvil-walk-route.jpg'], lounge:['artvil-walk-route.jpg'], central:['artvil-walk-route.jpg'], park:['park-walk-1.jpg'], terrace:['terrace-walk-route.jpg','terrace-drive-guide.jpg'] },
   gate: { prime:['artvil-gate-code.jpg'], dmc:['artvil-gate-code.jpg'], lounge:['artvil-gate-code.jpg'], central:['artvil-gate-code.jpg'] },
   car: { prime:['artvil-parking-guide.jpg'], dmc:['artvil-parking-guide.jpg'], lounge:['artvil-parking-guide.jpg'], central:['artvil-parking-guide.jpg'], park:['park-parking.jpg'], signature:['signature-parking.jpg'], terrace:['terrace-parking-spots.jpg','terrace-drive-guide.jpg'] },
-  heat: { prime:['prime-boiler.jpg'], dmc:['dmc-boiler.jpg','dmc-boiler-guide.jpg'], lounge:['lounge-boiler.jpg','rinnai-boiler-guide.jpg'], central:['central-boiler.jpg','central-boiler-guide.jpg'], signature:['signature-boiler.jpg','signature-boiler-guide.jpg'], park:['park-boiler.jpg','rinnai-boiler-guide.jpg'] },
+  heat: { prime:['prime-boiler.jpg'], dmc:['dmc-boiler.jpg','dmc-boiler-guide.jpg'], lounge:['lounge-boiler.jpg','rinnai-boiler-guide.jpg'], central:['central-boiler.jpg','central-boiler-guide.jpg'], signature:['signature-boiler.jpg','signature-boiler-guide.jpg'], park:['park-boiler.jpg','rinnai-boiler-guide.jpg'], terrace:['terrace-boiler-guide.jpg'] },
   wash: { prime:['common-towel-laundry-guide.jpg','prime-washer-guide.jpg'], dmc:['common-towel-laundry-guide.jpg'], lounge:['common-towel-laundry-guide.jpg'], central:['common-towel-laundry-guide.jpg','central-washer-guide.jpg'], signature:['common-towel-laundry-guide.jpg'], park:['common-towel-laundry-guide.jpg'], terrace:['common-towel-laundry-guide.jpg'] },
   bath: { signature:['signature-bath-guide.jpg'] },
   trash: { prime:['artvil-trash-guide.jpg'], dmc:['artvil-trash-guide.jpg'], lounge:['artvil-trash-guide.jpg'], central:['artvil-trash-guide.jpg'], signature:['signature-trash.jpg'], park:['park-trash-guide.jpg'], terrace:['terrace-trash-guide.jpg'] },
@@ -129,6 +129,23 @@ const SEC_IMGS = {
   wifi: { prime:['prime-wifi-qr.jpg'], dmc:['dmc-wifi-qr.jpg'], lounge:['lounge-wifi-qr.jpg'], central:['central-wifi-qr.jpg'], signature:['signature-wifi-qr.jpg'], park:['park-wifi-qr.jpg'], terrace:['terrace-wifi-info.jpg'] },
   food: { prime:['prime-food-1.jpg','artvil-food-1.jpg'], dmc:['artvil-food-1.jpg','artvil-food-2.jpg'], lounge:['artvil-food-1.jpg','artvil-food-2.jpg'], central:['artvil-food-1.jpg','artvil-food-2.jpg'], signature:['signature-food-1.jpg','signature-food-2.jpg','seoul-restaurant-guide.jpg'], park:['park-food-1.jpg','park-food-2.jpg'], terrace:['terrace-food.jpg','seoul-restaurant-guide.jpg'] },
   delivery: { prime:['artvil-delivery-qr.jpg'], dmc:['artvil-delivery-qr.jpg'], lounge:['artvil-delivery-qr.jpg'], central:['artvil-delivery-qr.jpg'], signature:['signature-delivery-qr.jpg'], park:['park-delivery-qr.jpg'] }
+};
+// ===== 4개 언어 안내 이미지: assets/i18n/{ko,tw,en,ja}/<파일명> =====
+// 4개 언어 단일판이 준비된 파일명 목록. 다음 차수(오시는 길·주차·짐보관·넷플릭스 등)도
+// 파일을 manual/assets/i18n/{ko,tw,en,ja}/ 에 넣고 이 목록에 파일명만 추가하면 자동 적용됩니다.
+// 목록에 없거나 해당 언어판이 없으면 기존 assets/<파일명> 원본으로 자동 fallback 합니다.
+const I18N_DIR = ['ko','tw','en','ja'];   // x: 0=ko, 1=tw, 2=en, 3=ja
+const I18N_IMGS = [
+  'common-towel-laundry-guide.jpg',
+  'prime-washer-guide.jpg', 'central-washer-guide.jpg',
+  'prime-boiler.jpg', 'dmc-boiler.jpg', 'dmc-boiler-guide.jpg', 'lounge-boiler.jpg', 'rinnai-boiler-guide.jpg',
+  'central-boiler.jpg', 'central-boiler-guide.jpg', 'signature-boiler.jpg', 'signature-boiler-guide.jpg',
+  'park-boiler.jpg', 'terrace-boiler-guide.jpg',
+  'artvil-trash-guide.jpg', 'signature-trash.jpg', 'park-trash-guide.jpg', 'terrace-trash-guide.jpg'
+];
+const imgSrc = (name, lang) => {
+  const code = I18N_DIR[lang === undefined ? x : lang];
+  return I18N_IMGS.indexOf(name) >= 0 ? `assets/i18n/${code}/${name}` : `assets/${name}`;
 };
 const IMG_ALT = {
   addr:['한글 주소 안내 카드','韓文地址卡','Address card in Korean','韓国語住所カード'],
@@ -471,7 +488,7 @@ const extra=id=>id==='addr'?(!addr()?'':(REAL[stay]?box('real',UI.form[x],UI.for
 const copy=async b=>{const v={msg:note,reg,addr,way:()=>ROUTE[stay].driver,real:()=>REAL[stay],wifi:()=>WIFI[stay].pw,ssid:()=>WIFI[stay].ssid}[b.dataset.k]();let ok=false;
  try{await navigator.clipboard.writeText(v);ok=true}catch(e){const a=document.createElement('textarea');a.value=v;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(a);a.select();a.setSelectionRange(0,v.length);try{ok=document.execCommand('copy')}catch(e){}a.remove();b.focus({preventScroll:true})}
  const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=UI[ok?'done':'fail'][x];clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=o,2500)};
-const imgs=id=>((SEC_IMGS[id]&&SEC_IMGS[id][stay])||[]).map(n=>`<img class="gimg" src="assets/${n}" alt="${IMG_ALT[id][x]}" loading="lazy">`).join('');
+const imgs=id=>((SEC_IMGS[id]&&SEC_IMGS[id][stay])||[]).map(n=>`<img class="gimg" src="${imgSrc(n)}" alt="${IMG_ALT[id][x]}" loading="lazy">`).join('');
 const FP_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg>';
 const fp=()=>{const f=FLOORPLAN[stay];if(!f)return '';const t=f.t[x],alt=STAYS[stay].name+' '+t;return `<div class="w fp-wrap"><section class="fp" aria-label="${t}"><button class="fp-card" type="button" data-fp="1" aria-label="${alt} · ${UI.zoom[x]}"><span class="fp-top"><span class="fp-title">${FP_ICON}${t}</span><span class="fp-more">${UI.zoom[x]}</span></span><span class="fp-frame"><img src="assets/${f.img}" alt="${alt}" loading="eager" decoding="async"></span><span class="fp-cap">${f.c[x]}</span></button></section></div>`};
 const wifiBtns=()=>WIFI[stay]?`<div class="copy-row"><button class="copy-btn" data-k="wifi" aria-live="polite">${UI.cpw[x]}</button><button class="copy-btn sub" data-k="ssid" aria-live="polite">${UI.cpssid[x]}</button></div>`:'';
