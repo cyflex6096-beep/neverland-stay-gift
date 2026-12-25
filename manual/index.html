@@ -162,10 +162,11 @@ summary>span,summary>b{min-width:0}
 <script>
 const DRAFT = false;   // 손님에게 공개할 때 false
 const EIGHT = 'https://claude.ai/artifact/RyKk6WaSJ2UUcrs81EY2xN';   // 8곳 소개 페이지
-// ===== 2026-12-25: 에어비앤비 숙소 링크(확인된 7곳, 종로는 미확인) =====
+// ===== 2026-12-25: 에어비앤비 숙소 링크(확인된 8곳) =====
 const AIRBNB = {
   prime:'1686918890593415875', dmc:'1505325394321623693', lounge:'1514980007079306145', central:'1750529981875796632',
-  park:'1594916677868978043', signature:'1671303544758488299', terrace:'1524610545074217193'
+  park:'1594916677868978043', signature:'1671303544758488299', terrace:'1524610545074217193',
+  jongno:'https://www.airbnb.com/h/jongno'
 };
 // ===== Korea Order 배달 링크(숙소별 확인) =====
 const DELIVERY_URL = {
@@ -619,7 +620,7 @@ function draw(){
  <nav><div class="w">${cats.map(([c])=>`<button data-c="${c[0]}">${c[1][x]}</button>`).join('')}</div></nav>
  <main class="w">${cats.map(([c,l])=>`<section id="c-${c[0]}"><h2>${c[1][x]}</h2><div class="list">${l.map((i,n)=>i[0]==='#'?`${n?'</div><div class="list">':''}<h3>${i[1][x]}</h3>`:`<details id="i-${i[0]}"><summary>${i[1][x]}</summary><div class="body">${inner(i)}</div></details>`).join('')}</div></section>`).join('')}
  <section><h2>${UI.help[x]}</h2><div class="help"><p>${UI.host[x]}</p><div class="calls">${['119','112','1330'].map((n,i)=>`<a href="tel:${n}"><b>${n}</b>${UI.calls[i][x]}</a>`).join('')}</div></div></section></main>
- <footer class="eight"><div class="w"><h2>${UI.e1[x]}</h2><p>${UI.e2[x]}</p><div class="pics">${Object.keys(STAYS).map(k=>{const f=`<figure><img src="${PHOTO[k]}" alt="${STAYS[k].name}">${x?STAYS[k].name.split(' ')[1]:STAYS[k].ko}</figure>`;return AIRBNB[k]?`<a href="https://www.airbnb.co.kr/rooms/${AIRBNB[k]}" target="_blank" rel="noopener" aria-label="${STAYS[k].name}">${f}</a>`:f}).join('')}</div><a class="go" href="${EIGHT}" target="_blank" rel="noopener">${UI.e3[x]}</a>${LOGO}</div></footer>`;
+ <footer class="eight"><div class="w"><h2>${UI.e1[x]}</h2><p>${UI.e2[x]}</p><div class="pics">${Object.keys(STAYS).map(k=>{const f=`<figure><img src="${PHOTO[k]}" alt="${STAYS[k].name}">${x?STAYS[k].name.split(' ')[1]:STAYS[k].ko}</figure>`;const a=AIRBNB[k];return a?`<a href="${a.startsWith('http')?a:'https://www.airbnb.co.kr/rooms/'+a}" target="_blank" rel="noopener" aria-label="${STAYS[k].name}">${f}</a>`:f}).join('')}</div><a class="go" href="${EIGHT}" target="_blank" rel="noopener">${UI.e3[x]}</a>${LOGO}</div></footer>`;
  mark();
 }
 const mark=()=>{const b=[...document.querySelectorAll('nav button')];let on=null;for(const e of b)if(document.getElementById('c-'+e.dataset.c).getBoundingClientRect().top<130)on=e;for(const e of b)e.setAttribute('aria-current',e===on)};
