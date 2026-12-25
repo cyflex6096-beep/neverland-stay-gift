@@ -149,6 +149,10 @@ summary>span,summary>b{min-width:0}
 .gift-top .body{padding:0 0 14px}
 .gift-top .body>*+*{margin-top:12px}
 .dlv-go{margin:2px 0 4px}
+/* ===== 2026-12-25: 동네 맛집·명소 원터치 주소 복사 버튼 ===== */
+.addrtip{background:#fff8ea;border:1px solid #E6BE76;border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.5;color:#5a4a2a}
+.addr-btn{display:inline-block;margin:2px 0 2px 6px;padding:2px 10px;min-height:0;min-width:0;max-width:100%;font-size:13px;line-height:1.5;font-weight:700;color:var(--plum);background:#fff;border:1px solid var(--gold);border-radius:999px;white-space:normal;overflow-wrap:anywhere;vertical-align:middle;cursor:pointer}
+.addr-btn:active{background:var(--gold)}
 @media (max-width:360px){.copy-row{grid-template-columns:1fr}.calls{grid-template-columns:1fr}.quick button{font-size:14.5px}}
 </style>
 </head>
@@ -182,6 +186,17 @@ const ADDRESS = {
   prime:'서울특별시 마포구 매봉산로2안길 18-10', dmc:'서울특별시 마포구 매봉산로2안길 18-10', lounge:'서울특별시 마포구 매봉산로2안길 18-10', central:'서울특별시 마포구 매봉산로2안길 18-10',
   park:'서울특별시 마포구 월드컵북로48길 33-5', signature:'서울특별시 마포구 매봉산로2길 81', terrace:'서울특별시 마포구 도화2안길 36', jongno:''
 };
+
+// ===== 동네(맛집·명소) 원터치 주소 복사: 검증된 도로명 주소만 (2026-12-25) =====
+// food 목록은 매뉴얼 문구 순서와 1:1 (상암 8곳 + 하나로마트 / 테라스 7곳), sights는 5곳 순서
+const ADDRF={
+  sangam:['서울특별시 마포구 월드컵북로48길 33-7','서울특별시 마포구 매봉산로2안길 7','서울특별시 마포구 매봉산로 80','서울특별시 마포구 매봉산로 80','서울특별시 마포구 매봉산로 72','서울특별시 마포구 월드컵북로44길 76-11','서울특별시 마포구 월드컵북로48길 35','서울특별시 마포구 월드컵북로48길 36'],
+  terrace:['서울특별시 마포구 도화길 35','서울특별시 마포구 도화길 16','서울특별시 마포구 토정로 311','서울특별시 마포구 도화길 22-3','서울특별시 마포구 도화길 27','서울특별시 마포구 토정로 312','서울특별시 마포구 마포대로 53'],
+  sights:['서울특별시 마포구 하늘공원로 95','서울특별시 마포구 포은로6길 27','서울특별시 마포구 마포나루길 467','서울특별시 마포구 어울마당로 145-3','서울특별시 종로구 세종대로 172'],
+  mart:'서울특별시 마포구 월드컵북로 356'
+};
+const ADDR_LABEL=['주소 복사','複製地址','Copy addr','住所コピー'];
+const ADDR_TIP=['각 장소의 주소 복사 버튼을 눌러 지도 앱(네이버·카카오맵 등)에 붙여 넣으시면 편해요.','點按各場所的「複製地址」按鈕，貼到地圖應用程式（Naver Map、KakaoMap 等）就很方便。','Tap "Copy addr" for each place and paste it into a map app (Naver Map, KakaoMap, etc.).','各スポットの「住所コピー」ボタンを押して、地図アプリ（Naver Map・KakaoMap など）に貼り付けると便利です。'];
 
 // ===== 주차: 'yes' 등록 없이 가능 / 'ask' 미리 차량 등록 필요 / 'no' 주차 안 됨 =====
 // 비워 두면 초안에서는 'ask' 모습으로 보이고, 공개할 때는 숨겨집니다
@@ -559,6 +574,8 @@ const SEPARATE=['jongno'];   // 매뉴얼을 따로 만드는 숙소: 여기서�
 const OPEN=Object.keys(STAYS).filter(k=>!SEPARATE.includes(k));
 const read=()=>{const [a,b]=location.hash.slice(1).toLowerCase().split('/');stay=OPEN.includes(a)?a:(DRAFT?stay||'terrace':null);want=b||null};
 const get=id=>{for(const k of [stay,STAYS[stay].same?'sameBuilding':'','common']){const c=FILL[k]&&FILL[k][id];if(c){const v=c[LANG[x]]||c.en||c.ko;if(v)return v}}return ''};
+const addrBtn=a=>`<button type="button" class="addr-btn" data-a="${a}" aria-live="polite">${ADDR_LABEL[x]}</button>`;
+const addrify=(id,h)=>{if(!h||(id!=='food'&&id!=='sights'))return h;const list=id==='sights'?ADDRF.sights:(stay==='terrace'?ADDRF.terrace:ADDRF.sangam);let n=0;h=h.replace(/<li>[\s\S]*?<\/li>/g,m=>n<list.length?m.replace(/<\/li>$/,' '+addrBtn(list[n++])+'</li>'):m);if(id==='food'&&stay!=='terrace'){const i=h.indexOf('하나로마트');if(i>=0){const e=h.indexOf('</p>',i);if(e>0)h=h.slice(0,e)+' '+addrBtn(ADDRF.mart)+h.slice(e)}}return `<p class="addrtip">${ADDR_TIP[x]}</p>`+h};
 const items=c=>c[2].filter(i=>i[0]==='#'||(!i[3]||i[3].includes(stay))&&(DRAFT||(i[4]?i[4].some(p=>get(p[0])):get(i[0])||(i[0]==='car'&&PARKING[stay])||(i[0]==='addr'&&ADDRESS[stay])))).filter((i,n,l)=>i[0]!=='#'||(l[n+1]&&l[n+1][0]!=='#'));
 const todo=i=>DRAFT&&i[2]&&!(get(i[0])&&!['checkout','door','gate','bag'].includes(i[0]))?`<div class="todo"><b>채울 내용</b>${i[2]}</div>`:'';
 let part='van';
@@ -572,7 +589,7 @@ const reg=()=>{const n=STAYS[stay].name;return [
 const pk=()=>PARKING[stay]||(DRAFT?'ask':'');
 const box=(k,t,sub,v,b,lg)=>`<div class="copy"><h4>${t}</h4>${sub?`<p>${sub}</p>`:''}<p class="val" lang="${lg||'ko'}">${v}</p><button class="copy-btn" data-k="${k}" aria-live="polite">${b}</button></div>`;
 const extra=id=>id==='addr'?(!addr()?'':(REAL[stay]?box('real',UI.form[x],UI.formt[x],REAL[stay],UI.copy[x])+box('addr',UI.go[x],'',addr(),UI.copy[x])+`<p class="note">${ROUTE[stay].note[x]}</p>`:box('addr',UI.addr[x],UI.both[x],addr(),UI.copy[x]))+`<p>${UI.tel[x]}</p>`):id==='car'?(pk()?`<p><b>${UI[pk()][x]}</b></p>`+(pk()==='ask'?box('reg',UI.reg[x],UI.regt[x],reg(),UI.regbtn[x],HTML[x]):''):''):!addr()?'':(['van','cab','taxi'].includes(id)?box('addr',UI.addr[x],id==='van'?'':UI.tip[x],addr(),UI.copy[x])+(ROUTE[stay]?`<p class="note">${ROUTE[stay].note[x]}</p>`+(id==='van'?'':box('way',UI.way[x],UI.wayt[x],ROUTE[stay].driver,UI.copyw[x])):''):'')+(id==='van'?box('msg',UI.msg[x],UI.msgt[x],note(),UI.copym[x]):'');
-const copy=async b=>{const v={msg:note,reg,addr,way:()=>ROUTE[stay].driver,real:()=>REAL[stay],wifi:()=>WIFI[stay].pw,ssid:()=>WIFI[stay].ssid}[b.dataset.k]();let ok=false;
+const copy=async b=>{const v=b.dataset.a!=null?b.dataset.a:{msg:note,reg,addr,way:()=>ROUTE[stay].driver,real:()=>REAL[stay],wifi:()=>WIFI[stay].pw,ssid:()=>WIFI[stay].ssid}[b.dataset.k]();let ok=false;
  try{await navigator.clipboard.writeText(v);ok=true}catch(e){const a=document.createElement('textarea');a.value=v;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(a);a.select();a.setSelectionRange(0,v.length);try{ok=document.execCommand('copy')}catch(e){}a.remove();b.focus({preventScroll:true})}
  const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=UI[ok?'done':'fail'][x];clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=o,2500)};
 const imgs=id=>((SEC_IMGS[id]&&SEC_IMGS[id][stay])||[]).map(n=>`<img class="gimg" src="${imgSrc(n)}" alt="${IMG_ALT[id][x]}" loading="lazy">`).join('');
@@ -581,7 +598,7 @@ const fp=()=>{const f=FLOORPLAN[stay];if(!f)return '';const t=f.t[x],alt=STAYS[s
 const wifiBtns=()=>WIFI[stay]?`<div class="copy-row"><button class="copy-btn" data-k="wifi" aria-live="polite">${UI.cpw[x]}</button><button class="copy-btn sub" data-k="ssid" aria-live="polite">${UI.cpssid[x]}</button></div>`:'';
 const dlvBtn=()=>DELIVERY_URL[stay]?`<p><a class="go dlv-go" href="${DELIVERY_URL[stay]}" target="_blank" rel="noopener">🌏 ${UI.dlv[x]}</a></p>`:'';
 const giftTop=()=>{const g=get('gift');if(!g)return '';return `<div class="w gift-wrap"><section class="gift-top" aria-label="${GIFT_K[x]}"><p class="gt-k">${GIFT_K[x]}</p><details id="i-gift"><summary>${GIFT_T[x]}</summary><div class="body">${g}</div></details></section></div>`};
-const inner=i=>{if(!i[4])return (i[0]==='car'?extra('car')+get('car'):get(i[0])+extra(i[0]))+(i[0]==='wifi'?wifiBtns():'')+(i[0]==='delivery'?dlvBtn():'')+imgs(i[0])+todo(i);const l=i[4].filter(p=>DRAFT||get(p[0])),p=l.find(q=>q[0]===part)||l[0];const b=get(p[0]),c=p[0]==='van'?b.lastIndexOf('<p class="note">'):-1,note=c>0&&b.endsWith('</p>')?b.slice(c):'',main=note?b.slice(0,c):b;
+const inner=i=>{if(!i[4])return (i[0]==='car'?extra('car')+get('car'):addrify(i[0],get(i[0]))+extra(i[0]))+(i[0]==='wifi'?wifiBtns():'')+(i[0]==='delivery'?dlvBtn():'')+imgs(i[0])+todo(i);const l=i[4].filter(p=>DRAFT||get(p[0])),p=l.find(q=>q[0]===part)||l[0];const b=get(p[0]),c=p[0]==='van'?b.lastIndexOf('<p class="note">'):-1,note=c>0&&b.endsWith('</p>')?b.slice(c):'',main=note?b.slice(0,c):b;
  return `<div class="ways">${l.map(q=>`<button data-p="${q[0]}" aria-pressed="${q===p}">${q[1][x]}</button>`).join('')}</div><p><b>${p[2][x]}</b></p>${main}${extra(p[0])}${note}${DRAFT&&(!get(p[0])||p[0]==='van')?`<div class="todo"><b>채울 내용</b>${p[3]}</div>`:''}`};
 const way=id=>{part=id;document.querySelector('#i-airport .body').innerHTML=inner(CATS[0][2].find(i=>i[4]))};
 const show=id=>{if(['van','train','cab'].includes(id)&&document.getElementById('i-airport')){way(id);id='airport'}const d=document.getElementById('i-'+id);if(d){d.open=true;d.scrollIntoView();d.querySelector('summary').focus({preventScroll:true})}};
@@ -604,7 +621,7 @@ const mark=()=>{const b=[...document.querySelectorAll('nav button')];let on=null
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.l){const open=[...document.querySelectorAll('details[open]')].map(o=>o.id),y=scrollY;x=+d.l;draw();open.forEach(o=>document.getElementById(o).open=true);scrollTo(0,y);document.querySelector(`[data-l="${x}"]`).focus({preventScroll:true})}
  else if(d.s){stay=d.s;draw();scrollTo(0,0)}
- else if(d.k)copy(b);
+ else if(d.k||d.a)copy(b);
  else if(d.p){way(d.p);document.querySelector(`[data-p="${d.p}"]`).focus({preventScroll:true})}
  else if(d.i)show(d.i);
  else if(d.c)document.getElementById('c-'+d.c).scrollIntoView();
