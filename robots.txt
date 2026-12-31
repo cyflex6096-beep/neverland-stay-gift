@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /stays/
-Disallow: /manual/
-Disallow: /welcome/
 
 Sitemap: https://cyflex6096-beep.github.io/neverland-stay-gift/sitemap.xml
